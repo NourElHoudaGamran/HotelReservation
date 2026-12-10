@@ -1,0 +1,49 @@
+# Index des livrables — HotelReservation
+
+État préparé le **10 décembre 2026** pour le mini-projet .NET 2026–2027.
+
+## Contenu remis
+
+| Élément | Fichier / dossier | État |
+|---|---|---|
+| Solution Visual Studio | `HotelReservation.sln` | Présente; les quatre projets compilent. |
+| Back-office | `Hotel.Admin/` | WPF/MVVM, configuration locale non versionnée. |
+| Front-office | `Hotel.Web/` | ASP.NET Core MVC, configuration locale non versionnée. |
+| Couche métier et données | `Hotel.Data/` | Services, entités, configuration EF Core et migration existante. |
+| Tests automatisés | `Hotel.Tests/` | Projet xUnit et matrice de traçabilité V6 présents; exécution globale réservée à T12. |
+| Installation et configuration | `README.md` | Prérequis, lancement, MySQL, SMTP et protections locales. |
+| Parcours de démonstration | `GUIDE-DEMONSTRATION.md` | Scénarios Admin et client, précautions de démonstration. |
+| Architecture et limites | `RAPPORT-TECHNIQUE.md` | Architecture, modèle de données, sécurité et limites de validation. |
+| Traçabilité des exigences | `Hotel.Tests/MATRICE-TESTS.md` | État de couverture et vérifications restantes. |
+
+## Vérifications établies
+
+- Le **10 décembre 2026**, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
+- Ce build n’exécute pas les tests xUnit ni les parcours fonctionnels.
+- Conformément à la consigne de l’équipe, les tests automatisés et la régression finale sont différés à T12.
+- Les envois SMTP réels ne sont pas certifiés; ils exigent une boîte de test dédiée et une configuration locale.
+- Le dépôt Git local ne suit pas `appsettings.Local.json` ni `work/`. Les fichiers de configuration locaux et les journaux ne font pas partie des livrables.
+- Un commit local de préparation existe. Aucun dépôt distant n’est configuré et aucun contenu n’a été publié sur GitHub.
+
+## À terminer avant le dépôt final
+
+- Effectuer la campagne automatisée et fonctionnelle à T12, puis reporter les résultats réels dans la matrice et le rapport.
+- Compléter les vérifications SMTP/PDF/QR et les scénarios Admin/Web qui restent non validés.
+- Fournir l’URL du dépôt GitHub et sa visibilité pour publier les sources; contrôler une dernière fois les fichiers inclus avant l’envoi.
+- Préparer les captures et données fictives de soutenance sans exposer de secrets ni de données personnelles.
+- Vérifier auprès de l’établissement les livrables académiques exigés (rapport, présentation, captures ou archive) avant la remise.
+
+## Roadmap officielle
+
+1. T01 — Configuration MySQL.
+2. T02 — Audit de la base de données.
+3. T03 — Initialisation et démarrage.
+4. T04 — Tri des DataGrid (BO-15).
+5. T05 — Changement du mot de passe Admin (BO-01).
+6. T06 — Correction de la règle RG1.
+7. T07 — Tests automatisés.
+8. T08 — Tests fonctionnels Admin et Web.
+9. T09 — SMTP, PDF, QR Code et journaux.
+10. T10 — Design, ergonomie et responsive.
+11. T11 — GitHub et livrables académiques.
+12. T12 — Régression finale et soutenance.
