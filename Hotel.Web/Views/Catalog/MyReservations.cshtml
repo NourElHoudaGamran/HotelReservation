@@ -1,0 +1,36 @@
+@model Hotel.Web.Models.MyReservationsViewModel
+@{
+    ViewData["Title"] = "Mes réservations";
+}
+<section class="page-heading">
+    <p class="eyebrow">Espace client</p><h1>Mes réservations</h1>
+    @if (TempData["ReservationCode"] is string code) { <p class="success-message">Réservation confirmée. Votre code est @code.</p> }
+    @if (TempData["ReservationMessage"] is string message) { <p>@message</p> }
+</section>
+<form asp-action="MyReservations" method="get" class="search-panel">
+    <label asp-for="Search">Recherche</label><input asp-for="Search" placeholder="Code ou type de chambre" />
+    <label asp-for="Status">État</label><select asp-for="Status"><option value="">Tous</option><option value="Confirmee">Confirmée</option><option value="EnCours">En cours</option><option value="Terminee">Terminée</option><option value="Annulee">Annulée</option></select>
+    <label asp-for="Sort">Trier</label><select asp-for="Sort"><option value="created">Plus récentes</option><option value="arrival">Date d’arrivée</option></select>
+    <button type="submit">Filtrer</button>
+</form>
+<div class="reservation-list">
+@foreach (var reservation in Model.Reservations.Items)
+{
+    <article class="reservation-card">
+        <div><h2>@reservation.TypeChambre · Chambre @reservation.NumeroChambre</h2>
+            <p>@reservation.Arrivee.ToString("dd/MM/yyyy") – @reservation.Depart.ToString("dd/MM/yyyy") · @reservation.Personnes personne(s)</p>
+            <p>Code @reservation.Code · @reservation.Statut · Total @Hotel.Data.Services.MoroccanMoney.Format(reservation.Prix) · Reste @Hotel.Data.Services.MoroccanMoney.Format(reservation.Prix - reservation.MontantPaye)</p>
+            <a asp-action="DownloadPdf" asp-route-id="@reservation.Id">Télécharger le bon PDF</a>
+        </div>
+        @if (reservation.Statut == Hotel.Data.Models.Enums.StatutReservation.Confirmee && reservation.Arrivee > DateOnly.FromDateTime(DateTime.Today))
+        {
+            <form asp-action="Cancel" method="post"><input type="hidden" name="id" value="@reservation.Id"/><button type="submit" class="button-secondary">Annuler</button></form>
+        }
+    </article>
+}
+</div>
+<nav class="pagination">
+    <span>Page @Model.Reservations.Page / @Model.Reservations.PageCount</span>
+    @if (Model.Reservations.Page > 1) { <a asp-action="MyReservations" asp-route-page="@(Model.Reservations.Page - 1)" asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-sort="@Model.Sort">Précédente</a> }
+    @if (Model.Reservations.Page < Model.Reservations.PageCount) { <a asp-action="MyReservations" asp-route-page="@(Model.Reservations.Page + 1)" asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-sort="@Model.Sort">Suivante</a> }
+</nav>

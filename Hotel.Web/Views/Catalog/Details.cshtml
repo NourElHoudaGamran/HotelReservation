@@ -1,0 +1,55 @@
+@model Hotel.Data.Services.PublicRoomTypeDetails
+@{
+    ViewData["Title"] = Model.Nom;
+    var today = DateTime.Today;
+    var defaultArrival = today.AddDays(1);
+    var defaultDeparture = today.AddDays(2);
+}
+@functions {
+    private static string ImageMimeType(string fileName) => System.IO.Path.GetExtension(fileName).ToLowerInvariant() switch
+    {
+        ".png" => "image/png", ".webp" => "image/webp", ".bmp" => "image/bmp", _ => "image/jpeg"
+    };
+}
+<a asp-action="Index" class="back-link">← Retour aux chambres</a>
+<section class="page-heading">
+    <p class="eyebrow">Notre hébergement</p>
+    <h1>@Model.Nom</h1>
+    <p>@Model.Description</p>
+</section>
+<div class="detail-layout">
+    <section>
+        @if (Model.Images.Count > 0)
+        {
+            <div class="room-gallery">
+                @foreach (var image in Model.Images)
+                {
+                    <img src="data:@ImageMimeType(image.NomFichier);base64,@Convert.ToBase64String(image.ContenuImage)"
+                         alt="@Model.Nom — @image.NomFichier" loading="lazy" />
+                }
+            </div>
+        }
+        else
+        {
+            <div class="room-image room-placeholder detail-placeholder">@Model.Nom</div>
+        }
+    </section>
+    <aside class="detail-card">
+        <p class="muted">Capacité maximale</p>
+        <strong>@Model.Capacite personne(s)</strong>
+        <p class="detail-price">@Hotel.Data.Services.MoroccanMoney.Format(Model.TarifParNuit) <small>/ nuit</small></p>
+        <form asp-action="Book" method="get" class="detail-booking-form">
+            <input type="hidden" name="typeId" value="@Model.Id" />
+            <label for="arrivee">Arrivée</label>
+            <input id="arrivee" type="date" name="arrivee" value="@defaultArrival.ToString("yyyy-MM-dd")"
+                   min="@today.ToString("yyyy-MM-dd")" required />
+            <label for="depart">Départ</label>
+            <input id="depart" type="date" name="depart" value="@defaultDeparture.ToString("yyyy-MM-dd")"
+                   min="@today.AddDays(1).ToString("yyyy-MM-dd")" required />
+            <label for="personnes">Voyageurs</label>
+            <input id="personnes" type="number" name="personnes" min="1" max="@Model.Capacite" value="1" required />
+            <button type="submit" class="button-link">Continuer vers la réservation</button>
+        </form>
+        <p class="muted">La disponibilité et le prix total seront vérifiés avant confirmation. Aucun paiement en ligne n’est effectué.</p>
+    </aside>
+</div>

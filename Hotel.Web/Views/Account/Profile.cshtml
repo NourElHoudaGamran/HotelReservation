@@ -1,0 +1,16 @@
+@model Hotel.Web.Models.ClientProfileViewModel
+@{
+    ViewData["Title"] = "Mon profil";
+}
+<section class="auth-card">
+    <h1>Mon profil</h1>
+    @if (TempData["AccountMessage"] is string message) { <p class="success-message">@message</p> }
+    <form asp-action="Profile" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <label asp-for="Nom">Nom</label><input asp-for="Nom" autocomplete="family-name"/>
+        <label asp-for="Prenom">Prénom</label><input asp-for="Prenom" autocomplete="given-name"/>
+        <label asp-for="Email">Email</label><input asp-for="Email" autocomplete="email"/>
+        <label asp-for="Telephone">Téléphone</label><input asp-for="Telephone" autocomplete="tel"/>
+        <button type="submit">Enregistrer le profil</button>
+    </form>
+</section>

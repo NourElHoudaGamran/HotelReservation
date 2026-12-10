@@ -1,0 +1,60 @@
+## Visual Studio / .NET - HotelReservation
+
+# Dossiers générés
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuo
+*.vsidx
+
+# Résultats de build / tests
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+.nuget/
+
+# Publication
+publish/
+*.pubxml
+*.pubxml.user
+
+# Configuration locale / secrets (ne jamais versionner de mot de passe)
+appsettings.Local.json
+appsettings.Production.json
+secrets.json
+.env
+*.env
+
+# Fichiers générés par l'application
+*.log
+wwwroot/uploads/
+
+# Outils / divers
+_ReSharper*/
+*.DotSettings.user
+.vscode/
+*.tmp
+*.bak
+~$*
+Thumbs.db
+.DS_Store
+/work/

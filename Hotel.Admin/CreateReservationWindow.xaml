@@ -1,0 +1,45 @@
+<Window x:Class="Hotel.Admin.CreateReservationWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Nouvelle réservation" Width="480" Height="600"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <ScrollViewer><StackPanel Margin="24">
+        <TextBlock Text="Créer une réservation" FontSize="24" FontWeight="Bold" Foreground="#174D46" Margin="0,0,0,16"/>
+        <TextBlock Text="Client"/>
+        <DockPanel Margin="0,4,0,5">
+            <Button DockPanel.Dock="Right" Content="Rechercher" Padding="9,5" Command="{Binding SearchClientsCommand}"/>
+            <TextBox Text="{Binding ClientSearchText, UpdateSourceTrigger=PropertyChanged}" Padding="6" Margin="0,0,8,0" ToolTip="Nom, prénom, email ou téléphone"/>
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+            <TextBlock Text="Trier les clients" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox ItemsSource="{Binding ClientSortOptions}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                      SelectedValue="{Binding ClientSortBy, Mode=TwoWay}" Width="170"/>
+        </StackPanel>
+        <DockPanel Margin="0,0,0,4">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="‹" Padding="8,3" Command="{Binding PreviousClientsCommand}"/>
+                <TextBlock Text="{Binding ClientPageLabel}" VerticalAlignment="Center" Margin="6,0"/>
+                <Button Content="›" Padding="8,3" Command="{Binding NextClientsCommand}"/>
+            </StackPanel>
+            <ComboBox ItemsSource="{Binding Clients}" DisplayMemberPath="Email" SelectedItem="{Binding SelectedClient, Mode=TwoWay}"/>
+        </DockPanel>
+        <TextBlock Text="Chambre disponible"/>
+        <DockPanel Margin="0,4,0,5">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="‹" Padding="8,3" Command="{Binding PreviousRoomsCommand}"/>
+                <TextBlock Text="{Binding RoomPageLabel}" VerticalAlignment="Center" Margin="6,0"/>
+                <Button Content="›" Padding="8,3" Command="{Binding NextRoomsCommand}"/>
+            </StackPanel>
+            <ComboBox ItemsSource="{Binding AvailableRooms}" DisplayMemberPath="Libelle" SelectedItem="{Binding SelectedRoom, Mode=TwoWay}"/>
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Trier les chambres" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox ItemsSource="{Binding RoomSortOptions}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                      SelectedValue="{Binding RoomSortBy, Mode=TwoWay}" Width="170"/>
+        </StackPanel>
+        <TextBlock Text="Date d’arrivée"/><DatePicker SelectedDate="{Binding ArrivalDate, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+        <TextBlock Text="Date de départ"/><DatePicker SelectedDate="{Binding DepartureDate, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+        <TextBlock Text="Nombre de personnes"/><TextBox Text="{Binding GuestsText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12" Padding="7"/>
+        <Button Content="Rechercher les chambres libres" Margin="0,0,0,10" Padding="9" Command="{Binding RefreshAvailabilityCommand}"/>
+        <Button Content="Créer dans la chambre choisie" Padding="10" Background="#17695D" Foreground="White" Command="{Binding CreateCommand}"/>
+        <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" Margin="0,14,0,0"/>
+    </StackPanel></ScrollViewer>
+</Window>

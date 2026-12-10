@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HotelReservation</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-controller="Home" asp-action="Index">HotelReservation</a>
+        <nav>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Catalog" asp-action="Index">Chambres</a>
+                <a asp-controller="Catalog" asp-action="MyReservations">Mes réservations</a>
+                <a asp-controller="Account" asp-action="Profile">Mon profil</a>
+                <a asp-controller="Account" asp-action="ChangePassword">Mot de passe</a>
+                <span>Bonjour, @User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Déconnexion</button></form>
+            }
+            else
+            {
+                <a asp-controller="Catalog" asp-action="Index">Chambres</a>
+                <a asp-controller="Account" asp-action="Login">Connexion</a>
+                <a asp-controller="Account" asp-action="Register">Créer un compte</a>
+            }
+        </nav>
+    </header>
+
+    <main class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        &copy; 2026 HotelReservation - Mini-projet .NET - EMSI
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

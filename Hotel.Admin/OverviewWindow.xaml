@@ -1,0 +1,40 @@
+<Window x:Class="Hotel.Admin.OverviewWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Tableau de bord" Width="1100" Height="760"
+        MinWidth="850" MinHeight="600" WindowStartupLocation="CenterOwner">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="20">
+        <DockPanel Margin="0,0,0,16">
+            <Button Content="Actualiser" DockPanel.Dock="Right" Padding="14,7" Command="{Binding RefreshCommand}"/>
+            <StackPanel><TextBlock Text="Tableau de bord" FontSize="26" FontWeight="Bold" Foreground="#174D46"/>
+                <TextBlock Text="{Binding MonthLabel}" Foreground="#52625F"/></StackPanel>
+        </DockPanel>
+        <UniformGrid Columns="3" Margin="0,0,0,16">
+            <Border Background="White" Padding="18" Margin="0,0,10,0" CornerRadius="8"><StackPanel><TextBlock Text="Occupation"/><TextBlock Text="{Binding OccupancyText}" FontSize="28" FontWeight="Bold" Foreground="#17695D"/></StackPanel></Border>
+            <Border Background="White" Padding="18" Margin="0,0,10,0" CornerRadius="8"><StackPanel><TextBlock Text="Paiements enregistrés ce mois"/><TextBlock Text="{Binding RevenueText}" FontSize="28" FontWeight="Bold" Foreground="#17695D"/></StackPanel></Border>
+            <Border Background="White" Padding="18" CornerRadius="8"><StackPanel><TextBlock Text="Réservations par état"/><ItemsControl ItemsSource="{Binding Statuses}"/></StackPanel></Border>
+        </UniformGrid>
+        <Border Background="White" Padding="16" Margin="0,0,0,16" CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="Paiements par mois" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                <ItemsControl ItemsSource="{Binding MonthlyRevenues}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,3">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="105"/><ColumnDefinition Width="*"/><ColumnDefinition Width="115"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding MoisNom}" VerticalAlignment="Center"/>
+                                <ProgressBar Grid.Column="1" Height="14" Minimum="0" Maximum="100" Value="{Binding PourcentageMaximum}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Montant, Converter={StaticResource MoroccanMoneyConverter}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+        <UniformGrid Columns="3">
+            <Border Background="White" Padding="16" Margin="0,0,10,10" CornerRadius="8"><StackPanel><TextBlock Text="Arrivées aujourd’hui" FontSize="18" FontWeight="SemiBold"/><ItemsControl ItemsSource="{Binding Arrivals}"/></StackPanel></Border>
+            <Border Background="White" Padding="16" Margin="0,0,10,10" CornerRadius="8"><StackPanel><TextBlock Text="Départs aujourd’hui" FontSize="18" FontWeight="SemiBold"/><ItemsControl ItemsSource="{Binding Departures}"/></StackPanel></Border>
+            <Border Background="White" Padding="16" Margin="0,0,0,10" CornerRadius="8"><StackPanel><TextBlock Text="Réservations avec solde dû" FontSize="18" FontWeight="SemiBold"/><ItemsControl ItemsSource="{Binding UnpaidReservations}"/></StackPanel></Border>
+        </UniformGrid>
+        <Border Background="White" Padding="16" CornerRadius="8"><StackPanel><TextBlock Text="Types les plus demandés" FontSize="18" FontWeight="SemiBold"/><ItemsControl ItemsSource="{Binding PopularTypes}"/></StackPanel></Border>
+        <TextBlock Text="{Binding StatusText}" Foreground="#A52626" TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </StackPanel></ScrollViewer>
+</Window>

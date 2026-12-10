@@ -1,0 +1,58 @@
+<Window x:Class="Hotel.Admin.ReservationsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:behaviors="clr-namespace:Hotel.Admin.Behaviors" Title="Gestion des réservations" Width="1080" Height="650"
+        MinWidth="820" MinHeight="520" WindowStartupLocation="CenterOwner">
+    <Grid Margin="18"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Grid Margin="0,0,0,12">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="300" Padding="7"/>
+                <Button Content="Rechercher" Padding="12,6" Margin="8,0" Command="{Binding SearchCommand}"/>
+                <Button Content="Actualiser" Padding="12,6" Command="{Binding RefreshCommand}"/>
+                <Button Content="‹" Padding="10,6" Margin="14,0,0,0" Command="{Binding PreviousCommand}"/>
+                <TextBlock Text="{Binding PageLabel}" VerticalAlignment="Center" Margin="8,0"/>
+                <Button Content="›" Padding="10,6" Command="{Binding NextCommand}"/>
+            </StackPanel>
+            <WrapPanel Grid.Row="1" VerticalAlignment="Center">
+                <TextBlock Text="Statut" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox ItemsSource="{Binding StatusFilters}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                          SelectedValue="{Binding SelectedStatusFilter, Mode=TwoWay}" SelectedIndex="0" Width="160" Margin="0,0,14,0"/>
+                <TextBlock Text="Arrivée du" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <DatePicker SelectedDate="{Binding ArrivalFrom, UpdateSourceTrigger=PropertyChanged}" Width="140" Margin="0,0,12,0"/>
+                <TextBlock Text="au" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <DatePicker SelectedDate="{Binding ArrivalTo, UpdateSourceTrigger=PropertyChanged}" Width="140"/>
+                
+            </WrapPanel>
+        </Grid>
+        <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+            <DataGrid ItemsSource="{Binding Reservations}" SelectedItem="{Binding SelectedReservation, Mode=TwoWay}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserSortColumns="True" Margin="0,0,14,0" behaviors:ServerSideSortBehavior.Command="{Binding SortCommand}" behaviors:ServerSideSortBehavior.DefaultSortMemberPath="arrival">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Code" SortMemberPath="code" Binding="{Binding Code}" Width="1.3*"/>
+                    <DataGridTextColumn Header="Client" SortMemberPath="client" Binding="{Binding Client}" Width="*"/>
+                    <DataGridTextColumn Header="Chambre" SortMemberPath="room" Binding="{Binding NumeroChambre}" Width="80"/>
+                    <DataGridTextColumn Header="Arrivée" SortMemberPath="arrival" Binding="{Binding Arrivee, StringFormat={}{0:dd/MM/yyyy}}" Width="90"/>
+                    <DataGridTextColumn Header="Départ" SortMemberPath="departure" Binding="{Binding Depart, StringFormat={}{0:dd/MM/yyyy}}" Width="90"/>
+                    <DataGridTextColumn Header="Prix" SortMemberPath="price" Binding="{Binding Prix, Converter={StaticResource MoroccanMoneyConverter}}" Width="110"/>
+                    <DataGridTextColumn Header="État" SortMemberPath="status" Binding="{Binding Statut}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Border Grid.Column="1" Background="#F3F6F5" Padding="16" CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="Réservation sélectionnée" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <TextBlock Text="{Binding DetailsText}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <Button Content="Créer une réservation" Padding="9" Margin="0,0,0,8" Command="{Binding CreateReservationCommand}"/>
+                    <TextBlock Text="Modifier arrivée / départ" FontWeight="SemiBold" Margin="0,6,0,3"/>
+                    <DatePicker SelectedDate="{Binding ArrivalDate, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                    <DatePicker SelectedDate="{Binding DepartureDate, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding GuestsText, UpdateSourceTrigger=PropertyChanged}" Padding="6" Margin="0,0,0,6"/>
+                    <Button Content="Enregistrer les dates" Padding="9" Command="{Binding UpdateDatesCommand}"/>
+                    <Button Content="Enregistrer l’arrivée" Padding="9" Command="{Binding CheckInCommand}"/>
+                    <Button Content="Enregistrer le départ" Margin="0,8,0,0" Padding="9" Command="{Binding CheckOutCommand}"/>
+                    <Button Content="Annuler la réservation" Margin="0,8,0,0" Padding="9" Command="{Binding CancelCommand}"/>
+                    <Button Content="Télécharger le bon PDF" Margin="0,8,0,0" Padding="9" Command="{Binding DownloadPdfCommand}"/>
+                    <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" Margin="0,12,0,0" Foreground="#52625F"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

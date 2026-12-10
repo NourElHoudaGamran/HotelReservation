@@ -1,0 +1,19 @@
+@model Hotel.Web.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+<section class="auth-card">
+    <h1>Connexion client</h1>
+    <form asp-action="Login" method="post">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <label asp-for="Email">Adresse email</label>
+        <input asp-for="Email" autocomplete="email" />
+        <span asp-validation-for="Email" class="field-error"></span>
+        <label asp-for="Password">Mot de passe</label>
+        <input asp-for="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field-error"></span>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p>Pas encore de compte ? <a asp-action="Register">Créer un compte</a></p>
+</section>

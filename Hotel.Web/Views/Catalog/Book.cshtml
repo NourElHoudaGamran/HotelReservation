@@ -1,0 +1,29 @@
+@model Hotel.Web.Models.CreateReservationViewModel
+@{
+    ViewData["Title"] = "Confirmer la réservation";
+}
+<section class="auth-card">
+    <h1>Confirmer votre séjour</h1>
+    @if (Model.Quote is { } quote)
+    {
+        <div class="quote-summary">
+            <strong>@quote.TypeNom</strong>
+            <span>@quote.Nuits nuit(s) × @Hotel.Data.Services.MoroccanMoney.Format(quote.TarifParNuit)</span>
+            <strong>Estimation totale @Hotel.Data.Services.MoroccanMoney.Format(quote.Total)</strong>
+        </div>
+    }
+    else
+    {
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <p class="field-error">Les dates, la capacité ou la disponibilité de ce type de chambre doivent être vérifiées.</p>
+    }
+    <form asp-action="Book" method="post">
+        @if (Model.Quote is not null) { <div asp-validation-summary="ModelOnly" class="validation-summary"></div> }
+        <input asp-for="TypeChambreId" type="hidden" />
+        <label asp-for="Arrivee">Date d’arrivée</label><input asp-for="Arrivee" />
+        <label asp-for="Depart">Date de départ</label><input asp-for="Depart" />
+        <label asp-for="Personnes">Nombre de personnes</label><input asp-for="Personnes" min="1" />
+        <p class="muted">Le prix définitif et la chambre attribuée seront confirmés après vérification des disponibilités.</p>
+        <button type="submit" disabled="@(Model.Quote is null)">Confirmer la réservation</button>
+    </form>
+</section>

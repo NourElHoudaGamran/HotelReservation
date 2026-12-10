@@ -1,0 +1,26 @@
+<Window x:Class="Hotel.Admin.ImportExportWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Import et export" Width="700" Height="560"
+        MinWidth="600" MinHeight="480" WindowStartupLocation="CenterOwner">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24">
+        <TextBlock Text="Échange de données" FontSize="25" FontWeight="Bold" Foreground="#174D46"/>
+        <TextBlock Text="Exporter" FontSize="19" FontWeight="SemiBold" Margin="0,20,0,8"/>
+        <WrapPanel>
+            <Button Content="Clients" Padding="12,8" Margin="0,0,8,8" Command="{Binding ExportClientsCsvCommand}"/>
+            <Button Content="Réservations" Padding="12,8" Margin="0,0,8,8" Command="{Binding ExportReservationsCsvCommand}"/>
+            <Button Content="Paiements" Padding="12,8" Margin="0,0,8,8" Command="{Binding ExportPaymentsCsvCommand}"/>
+            <Button Content="Clients Excel" Padding="12,8" Margin="0,0,8,8" Command="{Binding ExportClientsExcelCommand}"/>
+            <Button Content="Réservations Excel" Padding="12,8" Margin="0,0,8,8" Command="{Binding ExportReservationsExcelCommand}"/>
+            <Button Content="Paiements Excel" Padding="12,8" Margin="0,0,8,8" Command="{Binding ExportPaymentsExcelCommand}"/>
+        </WrapPanel>
+        <TextBlock Text="Importer" FontSize="19" FontWeight="SemiBold" Margin="0,18,0,8"/>
+        <WrapPanel>
+            <Button Content="Importer des clients" Padding="12,8" Margin="0,0,8,8" Command="{Binding ImportClientsCommand}"/>
+            <Button Content="Importer des chambres" Padding="12,8" Margin="0,0,8,8" Command="{Binding ImportRoomsCommand}"/>
+        </WrapPanel>
+        <TextBlock Text="CSV attendu pour les clients : Nom, Prenom, Email, Telephone, NumeroPieceIdentite. Pour les chambres : Numero, Etage, TypeChambreId, Etat." TextWrapping="Wrap" Foreground="#52625F" Margin="0,8,0,0"/>
+        <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" Margin="0,18,0,0"/>
+        <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+            <TextBlock Text="{Binding ReportText}" TextWrapping="Wrap"/>
+        </ScrollViewer>
+    </StackPanel></ScrollViewer>
+</Window>

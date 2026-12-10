@@ -1,0 +1,35 @@
+# Matrice de traçabilité V6 — T07
+
+Les mentions « testé » désignent les cas présents dans `Hotel.Tests`; elles ne remplacent pas les validations visuelles de T04-C/T05 ni les parcours complets prévus par T08/T09.
+
+| Exigence V6 | Couverture automatisée permanente | Reste à valider |
+|---|---|---|
+| BO-01 / FO-02, RG7 | Connexion administrateur, rôle, compte inactif, vérification du hash, changement personnel de mot de passe et refus de l'ancien | Parcours WPF complet; login navigateur et redirections (T05/T08) |
+| BO-02, RG6, RG12 | Réinitialisation mot de passe; création et listing paginé d'employés; email partagé refusé entre rôles | CRUD complet et autorisation UI |
+| BO-03, RG6, RG13, RG15 | Activation d'une fiche comptoir sans doublon; refus de création sans email; suppression avec réservation historique désactive le compte | CRUD, recherche et désactivation UI |
+| BO-04, RG4 | Validation de tarif, image principale unique, prix figé, recherche/tri/pagination des types | Gestion complète des descriptions/images sur l'écran |
+| BO-05, RG5, RG13, RG14 | Unicité numéro chambre, filtre/tri/pagination des chambres, maintenance bloquée si séjour à venir, conservation d'une chambre avec historique | Filtres UI et statut EnCours en maintenance à compléter |
+| BO-06, RG1–RG3 | Disponibilité, capacité, chevauchement et arrivée au jour de départ | Calendrier/présentation WPF et filtre complet |
+| BO-07, RG1–RG4, RG10 | Création, modification du prix/dates, transitions d'état, périodes, capacité, chevauchement, course concurrente et historique client/admin paginé | Workflow complet et statut UI |
+| BO-08, RG8–RG9 | Paiement partiel/complet, dépassement, solde, historique conservé après annulation, deux paiements concurrents sans dépassement et refus métier propre du perdant | Filtres par dates visuels |
+| BO-09, BO-14 | Écarts avant/après fixture pour revenus, occupation, arrivée du jour et reste dû | Vérification de tous les indicateurs et de l'affichage (T08) |
+| BO-10 | Import CSV clients : lignes acceptées/refusées, création de compte comptoir sans mot de passe; CSV formule neutralisée et XLSX conservé comme texte | Import Excel, import des chambres et exports réservations/paiements |
+| BO-11–BO-12, FO-07, RG10 | Génération PDF réelle, refus d'un PDF client pour un autre compte, code de réservation dans le résultat | Contrôle visuel du PDF/QR et lecture du contenu QR (T09) |
+| BO-13, FO-05 | Non couverts; aucun email n'est envoyé par les tests | SMTP asynchrone, pièce jointe et échec journalisé (T09) |
+| BO-15 | Tri et pagination sur types, chambres, clients, employés, réservations et paiements; égalités, répétabilité, recherche, filtre statut/état/date et pages sans doublon | Grilles WPF déjà testées visuellement en T04-C; pas encore tous les champs de chaque grille en test automatisé |
+| FO-01, RG6–RG7 | Activation d'un client créé au comptoir, sans doublon, puis connexion avec son nouveau mot de passe | Parcours navigateur et validation visuelle du formulaire (T08) |
+| FO-03 | Disponibilité/tri partiellement vérifiés par services et BO-15 paiement | Catalogue, photos, recherche, capacité et pagination du site (T08) |
+| FO-04, FO-06, RG9, RG11 | Vérification que l'historique d'un client ne retourne pas les réservations d'un identifiant différent; règles de réservation exercées | Parcours HTTP/authentifié complet, annulation client et conservation paiement (T08) |
+| RG2 | Dates inversées et dates passées refusées | — |
+| RG3 | Nombre de personnes au-delà de capacité refusé | — |
+| RG5 | Chambre liée à un séjour à venir ne peut passer en maintenance; état maintenance exclu de disponibilité | — |
+| RG6 | Doublon email refusé entre Admin, Employé et Client; activation client existant sans doublon | Course entre créations simultanées à couvrir ultérieurement |
+| RG8 | Montant zéro, paiement partiel, complet et excédentaire | Paiements concurrents extrêmes à ajouter si requis |
+| RG9 | Annulation client future, conservation du paiement, libération de la chambre, refus d'annulation par un autre client | Annulation après date d'arrivée et réservations déjà EnCours à compléter |
+| RG10 | Codes uniques générés, les tests conservent chaque réservation créée | Vérification QR code distincte |
+| RG11 | Lecture de l'historique d'un autre utilisateur vide | Autorisation de chaque endpoint web à valider en T08 |
+| RG12 | Rôle requis et compte inactif refusés à l'authentification | Restriction de chaque commande UI |
+| RG13 | Client et chambre avec historique conservés/désactivés; nettoyage des fixtures strictement limité aux IDs suivis | Historique lié d'un employé et parcours complet du type de chambre à compléter |
+| RG14 | Maintenance impossible si une réservation confirmée à venir existe | Cas « en cours » à ajouter explicitement |
+| RG15 | Fixture créée avec email obligatoire | Rejet d'email absent dans chaque flux client à ajouter |
+| Section 6 (logs, SMTP asynchrone) | Aucune fuite de secret dans le code des fixtures; pas de test de log/SMTP | Tests journaux et envoi async (T09) |

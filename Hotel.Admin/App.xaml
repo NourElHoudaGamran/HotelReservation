@@ -1,0 +1,8 @@
+<Application x:Class="Hotel.Admin.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:Hotel.Admin.Converters">
+    <Application.Resources>
+        <converters:MoroccanMoneyConverter x:Key="MoroccanMoneyConverter" />
+    </Application.Resources>
+</Application>
