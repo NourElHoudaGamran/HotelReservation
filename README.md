@@ -86,6 +86,10 @@ Hotel.Admin ──► Hotel.Data ◄── Hotel.Web
 
 Versions inchangées depuis la Tâche 01. Ne pas mélanger EF Core 9 et EF Core 10. Les autres bibliothèques seront ajoutées au fur et à mesure des fonctionnalités.
 
+### Langue et devise
+
+Les interfaces sont destinées à une plateforme marocaine : les libellés et formats régionaux utilisent le français du Maroc (`fr-MA`) et les montants sont affichés en dirhams marocains (MAD). Les exports conservent leurs formats adaptés à l’échange (par exemple, les nombres CSV utilisent la culture invariante).
+
 Le projet `Hotel.Tests` possède ses propres dépendances xUnit et Microsoft.NET.Test.Sdk. Les applications ne référencent pas ces packages de test.
 
 ### Pourquoi `net10.0-windows` pour Hotel.Admin ?

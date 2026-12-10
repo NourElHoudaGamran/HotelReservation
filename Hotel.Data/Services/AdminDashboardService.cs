@@ -84,7 +84,7 @@ public sealed class AdminDashboardService(HotelDbContext db)
 public sealed record StatusCount(StatutReservation Statut, int Nombre);
 public sealed record MonthlyRevenue(int Mois, decimal Montant, double PourcentageMaximum)
 {
-    public string MoisNom => CultureInfo.GetCultureInfo("fr-FR").DateTimeFormat.GetMonthName(Mois);
+    public string MoisNom => CultureInfo.GetCultureInfo("fr-MA").DateTimeFormat.GetMonthName(Mois);
 }
 public sealed record PopularRoomType(string Type, int Reservations);
 public sealed record ReservationAlert(string Code, string Client, string Chambre, decimal Total, decimal Paye)

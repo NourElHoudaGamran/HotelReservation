@@ -58,6 +58,7 @@ Les sept entités EF Core sont `Utilisateur`, `Client`, `TypeChambre`, `ImageCha
 - Un paiement doit être positif et le total des paiements ne peut pas dépasser le prix de la réservation. Les paiements restent liés à l’historique lorsqu’une réservation est annulée.
 - Les modes pris en charge sont espèces, carte et virement au comptoir. Aucun paiement bancaire en ligne n’est implémenté.
 - Les montants présentés par les applications sont formatés en dirhams marocains (MAD).
+- Les dates, noms de mois et formats numériques des interfaces sont configurés pour le français du Maroc (`fr-MA`), y compris les libellés mensuels du tableau de bord administratif.
 
 ## 5. Sécurité et configuration
 
@@ -81,7 +82,7 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 
 ## 7. État de validation et limites
 
-- Un build complet effectué le 10 décembre 2026 après les changements de configuration SMTP et de journalisation a réussi avec **0 erreur et 0 avertissement**.
+- Un build complet effectué le 10 décembre 2026 après les changements SMTP, de journalisation et l’alignement des libellés mensuels sur `fr-MA` a réussi avec **0 erreur et 0 avertissement**. Cette vérification était une compilation (`dotnet build`), pas une exécution de tests.
 - Conformément à la consigne de l’équipe, la suite automatisée et la régression fonctionnelle ne sont pas relancées pendant cette phase d’implémentation; elles sont réservées à T12.
 - Les validations manuelles précédemment rapportées ne remplacent pas la campagne de régression finale.
 - Le transport SMTP prend en charge STARTTLS et TLS implicite sur le port 465. Les valeurs d’exemple sont refusées comme configuration active. L’envoi réel reste dépendant d’un compte SMTP et d’une boîte de test; il n’est pas certifié par la compilation.
