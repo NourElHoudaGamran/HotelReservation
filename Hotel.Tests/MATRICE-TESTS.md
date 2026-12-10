@@ -14,8 +14,8 @@ Les mentions « testé » désignent les cas présents dans `Hotel.Tests`; elles
 | BO-08, RG8–RG9 | Paiement partiel/complet, dépassement, solde, historique conservé après annulation, deux paiements concurrents sans dépassement et refus métier propre du perdant | Filtres par dates visuels |
 | BO-09, BO-14 | Écarts avant/après fixture pour revenus, occupation, arrivée du jour et reste dû | Vérification de tous les indicateurs et de l'affichage (T08) |
 | BO-10 | Import CSV clients : lignes acceptées/refusées, création de compte comptoir sans mot de passe; CSV formule neutralisée et XLSX conservé comme texte | Import Excel, import des chambres et exports réservations/paiements |
-| BO-11–BO-12, FO-07, RG10 | Génération PDF réelle, refus d'un PDF client pour un autre compte, code de réservation dans le résultat | Contrôle visuel du PDF/QR et lecture du contenu QR (T09) |
-| BO-13, FO-05 | Non couverts; aucun email n'est envoyé par les tests | SMTP asynchrone, pièce jointe et échec journalisé (T09) |
+| BO-11–BO-12, FO-07, RG10 | Génération PDF réelle, refus d'un PDF client pour un autre compte, code de réservation dans le résultat | Contrôle visuel du PDF/QR et lecture du contenu QR à la régression finale (T12) |
+| BO-13, FO-05 | Le service SMTP est appelé sur les parcours de confirmation et d’annulation; aucun email réel n'est envoyé par les tests automatisés | Vérifier avec un relais et une boîte de test dédiés : configuration, TLS, pièce jointe PDF, annulation, erreur journalisée et absence de fuite de secret (T12) |
 | BO-15 | Tri et pagination sur types, chambres, clients, employés, réservations et paiements; égalités, répétabilité, recherche, filtre statut/état/date et pages sans doublon | Grilles WPF déjà testées visuellement en T04-C; pas encore tous les champs de chaque grille en test automatisé |
 | FO-01, RG6–RG7 | Activation d'un client créé au comptoir, sans doublon, puis connexion avec son nouveau mot de passe | Parcours navigateur et validation visuelle du formulaire (T08) |
 | FO-03 | Disponibilité/tri partiellement vérifiés par services et BO-15 paiement | Catalogue, photos, recherche, capacité et pagination du site (T08) |
@@ -32,4 +32,4 @@ Les mentions « testé » désignent les cas présents dans `Hotel.Tests`; elles
 | RG13 | Client et chambre avec historique conservés/désactivés; nettoyage des fixtures strictement limité aux IDs suivis | Historique lié d'un employé et parcours complet du type de chambre à compléter |
 | RG14 | Maintenance impossible si une réservation confirmée à venir existe | Cas « en cours » à ajouter explicitement |
 | RG15 | Fixture créée avec email obligatoire | Rejet d'email absent dans chaque flux client à ajouter |
-| Section 6 (logs, SMTP asynchrone) | Aucune fuite de secret dans le code des fixtures; pas de test de log/SMTP | Tests journaux et envoi async (T09) |
+| Section 6 (logs, SMTP asynchrone) | Fournisseur de fichiers et masquage des champs courants de secret présents; aucun test automatisé des journaux/du SMTP | Vérifier les journaux, les exceptions, la configuration et le transport SMTP pendant T12; aucun envoi réel avant l’usage d’une boîte de test dédiée |
