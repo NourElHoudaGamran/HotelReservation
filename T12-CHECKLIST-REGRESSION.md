@@ -26,10 +26,11 @@ Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus
 ### Résultats automatisés — 10 décembre 2026
 
 - `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "console;verbosity=minimal"` : code de sortie **0**, **29 réussis**, **0 échoué**, **0 ignoré**, durée **17 s**.
-- Après l’ajout des tests SMTP/logs, le groupe ciblé a réussi avec **5 réussis, 0 échec**; la suite complète a ensuite réussi avec **34 réussis, 0 échec, 0 ignoré**, code de sortie **0**, durée **7 s**.
+- Après le premier ajout SMTP/logs, le groupe ciblé a réussi avec **5 réussis, 0 échec** et la suite complète avec **34 réussis, 0 échec, 0 ignoré**.
+- Après ajout du puits SMTP local, les **6 tests ciblés T09** ont réussi; le dernier build a réussi avec **0 erreur, 0 avertissement**, puis la suite complète a réussi avec **35 réussis, 0 échec, 0 ignoré**, code de sortie **0**, durée **9 s**.
 - La fixture d’intégration force `HotelReservationDB_Test`; elle vérifie `SELECT DATABASE()` et interrompt l’écriture si la base active n’est pas la base de test. Aucun test ne cible `HotelReservationDB`.
 - `dotnet build HotelReservation.sln --no-restore` après le correctif SMTP : build final réussi pour les quatre projets, **0 erreur**, **0 avertissement**. Un essai antérieur a échoué à cause du verrou du processus de démonstration PID 17200; après son arrêt, le build a réussi.
-- Ces résultats ne valident pas les écrans manuels, le transport SMTP réel, la lecture du QR code par un lecteur externe ni la publication GitHub.
+- Le test SMTP utilise un serveur factice sur 127.0.0.1, vérifie l’objet et la pièce jointe PDF, et n’envoie aucun email externe. Il ne valide pas un relais réel, TLS, l’annulation SMTP, les écrans manuels, le décodage externe du QR code ni la publication GitHub.
 
 ## Confirmations visuelles antérieures
 
@@ -82,7 +83,7 @@ Les éléments suivants ont été confirmés par l’utilisateur pendant T04-C, 
 |---|---|---|---|
 | Base de test et garde-fous | À compléter | À compléter | À compléter |
 | Build final | À compléter | À compléter | À compléter |
-| Tests automatisés | 34 réussis, 0 échoué, 0 ignoré; code 0 | Sortie VSTest du 10/12/2026 | Aucun échec observé |
+| Tests automatisés | 35 réussis, 0 échoué, 0 ignoré; code 0 | Sortie VSTest du 10/12/2026 | Aucun échec observé |
 | Parcours Admin | À compléter | À compléter | À compléter |
 | Parcours Web | À compléter | À compléter | À compléter |
 | PDF et QR | À compléter | À compléter | À compléter |
