@@ -24,13 +24,13 @@
 - Le 10 décembre 2026, après l’ajout des contrôles SMTP/logs et du puits SMTP local, la suite T12 a réussi : **35 tests, 0 échec, 0 ignoré**; le build complet est à **0 erreur et 0 avertissement**. Les parcours manuels et le relais SMTP réel restent à vérifier.
 - Les envois SMTP réels ne sont pas certifiés; ils exigent une boîte de test dédiée et une configuration locale.
 - Le dépôt Git local ne suit pas `appsettings.Local.json` ni `work/`. Les fichiers de configuration locaux et les journaux ne font pas partie des livrables.
-- Un commit local de préparation existe. Aucun dépôt distant n’est configuré et aucun contenu n’a été publié sur GitHub.
+- Un commit local de préparation existe. Le remote local `origin` pointe vers le dépôt GitHub privé `NourElHoudaGamran/HotelReservation`; le dépôt distant est encore vide et aucun contenu n’y a été publié.
 
 ## À terminer avant le dépôt final
 
 - Terminer les parcours manuels et SMTP isolé à T12, puis reporter les résultats réels dans la matrice et le rapport.
 - Compléter les vérifications SMTP/PDF/QR et les scénarios Admin/Web qui restent non validés.
-- Fournir l’URL du dépôt GitHub et sa visibilité pour publier les sources; contrôler une dernière fois les fichiers inclus avant l’envoi.
+- Le dépôt privé `https://github.com/NourElHoudaGamran/HotelReservation` est créé et renommé. Contrôler une dernière fois les fichiers inclus avant toute publication des sources.
 - Préparer les captures et données fictives de soutenance sans exposer de secrets ni de données personnelles.
 - Vérifier auprès de l’établissement les livrables académiques exigés (rapport, présentation, captures ou archive) avant la remise.
 

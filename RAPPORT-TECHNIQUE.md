@@ -87,7 +87,7 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 - La campagne T12 reste partielle : les parcours manuels sur les binaires actuels, un relais SMTP réel/isolé, TLS et la lecture externe du QR code ne sont pas encore validés. Le puits de test n’a émis aucun email externe. Les confirmations visuelles antérieures sont consignées comme telles et ne remplacent pas ces contrôles.
 - Le transport SMTP prend en charge STARTTLS et TLS implicite sur le port 465. Les valeurs d’exemple sont refusées comme configuration active. L’envoi réel reste dépendant d’un compte SMTP et d’une boîte de test; il n’est pas certifié par la compilation.
 - La base principale n’a pas été ciblée par la suite automatisée : la fixture force `HotelReservationDB_Test`; aucun test n’utilise la chaîne de connexion de la base principale pour ses contextes.
-- Aucun dépôt distant GitHub n’est configuré. Les sources sont préparées localement; toute publication nécessite l’URL et la visibilité du dépôt de destination.
+- Le dépôt distant local `origin` pointe vers `https://github.com/NourElHoudaGamran/HotelReservation.git`. Le dépôt GitHub est privé et vide au 10 décembre 2026; aucun fichier du projet local n’a été publié. La publication reste une opération distincte à valider après l’inspection du contenu à envoyer.
 
 ## 8. Livrables de référence
 

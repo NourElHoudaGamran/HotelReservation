@@ -183,16 +183,16 @@ Les commits doivent inclure le dossier `Hotel.Data/Migrations/`. Ne jamais modif
 
 ## GitHub
 
-Avant `git add`, vérifier que les configurations locales, secrets, journaux et le contenu de `work/` sont exclus par `.gitignore`. Ne jamais committer `appsettings.Local.json`. Les commandes ci-dessous sont un exemple à adapter au dépôt distant réel; aucun dépôt distant ne doit être inventé.
+Avant `git add`, vérifier que les configurations locales, secrets, journaux et le contenu de `work/` sont exclus par `.gitignore`. Ne jamais committer `appsettings.Local.json`.
+
+Dépôt de l'équipe : [NourElHoudaGamran/HotelReservation](https://github.com/NourElHoudaGamran/HotelReservation) (privé). Le dépôt a été renommé le 10 décembre 2026. Le code local n'y est pas encore publié; vérifier la liste des fichiers et demander une validation explicite avant le premier push.
 
 ```powershell
 cd C:\HotelReservation\HotelReservation_V02
-git init
-git add .
-git commit -m "Tâche 01 : structure initiale de la solution"
-git branch -M main
-git remote add origin https://github.com/<organisation>/HotelReservation.git
-git push -u origin main
+git status --short
+git remote -v
+# Après contrôle des fichiers à inclure et autorisation explicite de publier :
+git push -u origin master
 ```
 
 Convention proposée : une branche par fonctionnalité (`feature/...`) et une Pull Request relue par un autre membre.
