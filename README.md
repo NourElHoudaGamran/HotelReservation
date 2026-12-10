@@ -23,6 +23,10 @@ HotelReservation/
 ├── global.json                 SDK .NET épinglé (10.0.402)
 ├── .gitignore / .gitattributes
 ├── README.md
+├── GUIDE-DEMONSTRATION.md      Parcours de démonstration
+├── RAPPORT-TECHNIQUE.md        Architecture, sécurité et limites de validation
+├── LIVRABLES-INDEX.md          Inventaire et état de préparation à la remise
+├── T12-CHECKLIST-REGRESSION.md Contrôles finaux à exécuter avant clôture
 ├── .config/dotnet-tools.json   Outil dotnet-ef 9.0.0 (dotnet tool restore)
 ├── scripts/create-database.sql Création de la base vide (facultatif)
 ├── Hotel.Data/                 Bibliothèque métier et accès MySQL (net10.0)

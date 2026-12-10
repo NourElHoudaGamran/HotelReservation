@@ -15,6 +15,7 @@
 | Parcours de démonstration | `GUIDE-DEMONSTRATION.md` | Scénarios Admin et client, précautions de démonstration. |
 | Architecture et limites | `RAPPORT-TECHNIQUE.md` | Architecture, modèle de données, sécurité et limites de validation. |
 | Traçabilité des exigences | `Hotel.Tests/MATRICE-TESTS.md` | État de couverture et vérifications restantes. |
+| Plan de régression finale | `T12-CHECKLIST-REGRESSION.md` | Ordre des contrôles, garde-fous et tableau de résultats; aucun test n’est marqué exécuté par avance. |
 
 ## Vérifications établies
 
