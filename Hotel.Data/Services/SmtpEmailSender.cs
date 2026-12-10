@@ -40,7 +40,7 @@ public sealed class SmtpEmailSender(EmailSettings settings, ILogger<SmtpEmailSen
             return false;
         }
 
-        if (!MailboxAddress.TryParse(recipient, out _))
+        if (!EmailSettings.IsValidMailbox(recipient))
         {
             logger.LogWarning("Courriel non envoyé pour {ReservationCode} : adresse destinataire invalide.", reservationCode);
             return false;
@@ -93,6 +93,18 @@ public sealed class EmailSettings
         !string.IsNullOrWhiteSpace(Host) &&
         !string.Equals(Host.Trim(), "smtp.example.com", StringComparison.OrdinalIgnoreCase) &&
         Port is >= 1 and <= 65535 &&
-        MailboxAddress.TryParse(SenderAddress, out _) &&
+        IsValidMailbox(SenderAddress) &&
         (string.IsNullOrWhiteSpace(Username) == string.IsNullOrWhiteSpace(Password));
+
+    internal static bool IsValidMailbox(string? address)
+    {
+        if (string.IsNullOrWhiteSpace(address)) return false;
+        var normalized = address.Trim();
+        if (!MailboxAddress.TryParse(normalized, out var mailbox) ||
+            !string.Equals(mailbox.Address, normalized, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        var at = normalized.IndexOf('@');
+        return at > 0 && at < normalized.Length - 1 && at == normalized.LastIndexOf('@');
+    }
 }

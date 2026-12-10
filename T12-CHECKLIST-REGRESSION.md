@@ -26,9 +26,14 @@ Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus
 ### Résultats automatisés — 10 décembre 2026
 
 - `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "console;verbosity=minimal"` : code de sortie **0**, **29 réussis**, **0 échoué**, **0 ignoré**, durée **17 s**.
+- Après l’ajout des tests SMTP/logs, le groupe ciblé a réussi avec **5 réussis, 0 échec**; la suite complète a ensuite réussi avec **34 réussis, 0 échec, 0 ignoré**, code de sortie **0**, durée **7 s**.
 - La fixture d’intégration force `HotelReservationDB_Test`; elle vérifie `SELECT DATABASE()` et interrompt l’écriture si la base active n’est pas la base de test. Aucun test ne cible `HotelReservationDB`.
-- `dotnet build HotelReservation.sln --no-restore` : build final réussi pour les quatre projets, **0 erreur**, **0 avertissement**.
+- `dotnet build HotelReservation.sln --no-restore` après le correctif SMTP : build final réussi pour les quatre projets, **0 erreur**, **0 avertissement**. Un essai antérieur a échoué à cause du verrou du processus de démonstration PID 17200; après son arrêt, le build a réussi.
 - Ces résultats ne valident pas les écrans manuels, le transport SMTP réel, la lecture du QR code par un lecteur externe ni la publication GitHub.
+
+## Confirmations visuelles antérieures
+
+Les éléments suivants ont été confirmés par l’utilisateur pendant T04-C, T05 et T08; ils ne sont pas présentés comme réexécutés sur les binaires de cette campagne : tri/recherche/filtres dans les grilles Admin, affichage des montants en MAD après les corrections, écrans de réservations/paiements/historiques/images, parcours de changement de mot de passe Admin, catalogue Web, détails avec deux photos, recherche de disponibilité et formulaire d’inscription. Les cases de la section suivante restent décochées tant qu’un contrôle correspondant n’a pas été refait et observé à T12.
 
 ## 3. Parcours fonctionnels Admin
 
@@ -77,7 +82,7 @@ Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus
 |---|---|---|---|
 | Base de test et garde-fous | À compléter | À compléter | À compléter |
 | Build final | À compléter | À compléter | À compléter |
-| Tests automatisés | 29 réussis, 0 échoué, 0 ignoré; code 0 | Sortie VSTest du 10/12/2026 | Aucun échec observé |
+| Tests automatisés | 34 réussis, 0 échoué, 0 ignoré; code 0 | Sortie VSTest du 10/12/2026 | Aucun échec observé |
 | Parcours Admin | À compléter | À compléter | À compléter |
 | Parcours Web | À compléter | À compléter | À compléter |
 | PDF et QR | À compléter | À compléter | À compléter |

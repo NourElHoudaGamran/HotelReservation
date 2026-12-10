@@ -83,8 +83,8 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 ## 7. État de validation et limites
 
 - Le 10 décembre 2026, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
-- Le même jour, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "console;verbosity=minimal"` a réussi avec **29 tests réussis, 0 échec et 0 ignoré** (code de sortie 0). Les tests d’intégration imposent `HotelReservationDB_Test` et vérifient `SELECT DATABASE()` avant leurs écritures.
-- La campagne T12 reste partielle : les parcours manuels Admin/Web, la lecture externe du QR code, les journaux et un test SMTP isolé ne sont pas encore validés. Les validations visuelles précédemment rapportées ne remplacent pas ces contrôles.
+- Après l’ajout du test de configuration SMTP et du test de masquage des journaux, la suite complète a réussi avec **34 tests, 0 échec et 0 ignoré** (code de sortie 0); les cinq tests T09 ciblés ont également réussi. Les tests d’intégration imposent `HotelReservationDB_Test` et vérifient `SELECT DATABASE()` avant leurs écritures.
+- La campagne T12 reste partielle : les parcours manuels sur les binaires actuels, l’envoi SMTP via un puits isolé et la lecture externe du QR code ne sont pas encore validés. Les confirmations visuelles antérieures sont consignées comme telles et ne remplacent pas ces contrôles.
 - Le transport SMTP prend en charge STARTTLS et TLS implicite sur le port 465. Les valeurs d’exemple sont refusées comme configuration active. L’envoi réel reste dépendant d’un compte SMTP et d’une boîte de test; il n’est pas certifié par la compilation.
 - La base principale n’a pas été ciblée par la suite automatisée : la fixture force `HotelReservationDB_Test`; aucun test n’utilise la chaîne de connexion de la base principale pour ses contextes.
 - Aucun dépôt distant GitHub n’est configuré. Les sources sont préparées localement; toute publication nécessite l’URL et la visibilité du dépôt de destination.
