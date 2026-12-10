@@ -82,11 +82,11 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 
 ## 7. État de validation et limites
 
-- Un build complet effectué le 10 décembre 2026 après les changements SMTP, de journalisation et l’alignement des libellés mensuels sur `fr-MA` a réussi avec **0 erreur et 0 avertissement**. Cette vérification était une compilation (`dotnet build`), pas une exécution de tests.
-- Conformément à la consigne de l’équipe, la suite automatisée et la régression fonctionnelle ne sont pas relancées pendant cette phase d’implémentation; elles sont réservées à T12.
-- Les validations manuelles précédemment rapportées ne remplacent pas la campagne de régression finale.
+- Le 10 décembre 2026, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
+- Le même jour, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "console;verbosity=minimal"` a réussi avec **29 tests réussis, 0 échec et 0 ignoré** (code de sortie 0). Les tests d’intégration imposent `HotelReservationDB_Test` et vérifient `SELECT DATABASE()` avant leurs écritures.
+- La campagne T12 reste partielle : les parcours manuels Admin/Web, la lecture externe du QR code, les journaux et un test SMTP isolé ne sont pas encore validés. Les validations visuelles précédemment rapportées ne remplacent pas ces contrôles.
 - Le transport SMTP prend en charge STARTTLS et TLS implicite sur le port 465. Les valeurs d’exemple sont refusées comme configuration active. L’envoi réel reste dépendant d’un compte SMTP et d’une boîte de test; il n’est pas certifié par la compilation.
-- La base principale n’a pas été modifiée par la rédaction de ce document ni par les changements du fournisseur de journalisation et du service SMTP.
+- La base principale n’a pas été ciblée par la suite automatisée : la fixture force `HotelReservationDB_Test`; aucun test n’utilise la chaîne de connexion de la base principale pour ses contextes.
 - Aucun dépôt distant GitHub n’est configuré. Les sources sont préparées localement; toute publication nécessite l’URL et la visibilité du dépôt de destination.
 
 ## 8. Livrables de référence

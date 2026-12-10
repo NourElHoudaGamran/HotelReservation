@@ -1,6 +1,6 @@
 # T12 — Checklist de régression finale et de soutenance
 
-Cette checklist prépare la campagne finale sans prétendre qu’elle a déjà été exécutée. À la date de préparation, les tests automatisés et les tests manuels listés ci-dessous restent **à exécuter**. Reporter les résultats observés, y compris les échecs, avant de conclure.
+Cette checklist prépare et suit la campagne finale. La suite automatisée a maintenant été exécutée; les parcours manuels, la vérification SMTP isolée et la clôture de livraison restent à effectuer. Reporter les résultats observés, y compris les échecs, avant de conclure.
 
 ## 1. Garde-fous avant les tests
 
@@ -22,6 +22,13 @@ dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "trx;LogFileName=
 ```
 
 Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus. La suite doit utiliser `HotelReservationDB_Test`; ses fixtures sont limitées à des identifiants créés par chaque test. Ne pas lancer de migration ni modifier les tests pour contourner un échec. Pour chaque commande, consigner le code de sortie, le nombre de tests réussis/échoués/ignorés et le message d’erreur utile, sans données sensibles.
+
+### Résultats automatisés — 10 décembre 2026
+
+- `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "console;verbosity=minimal"` : code de sortie **0**, **29 réussis**, **0 échoué**, **0 ignoré**, durée **17 s**.
+- La fixture d’intégration force `HotelReservationDB_Test`; elle vérifie `SELECT DATABASE()` et interrompt l’écriture si la base active n’est pas la base de test. Aucun test ne cible `HotelReservationDB`.
+- `dotnet build HotelReservation.sln --no-restore` : build final réussi pour les quatre projets, **0 erreur**, **0 avertissement**.
+- Ces résultats ne valident pas les écrans manuels, le transport SMTP réel, la lecture du QR code par un lecteur externe ni la publication GitHub.
 
 ## 3. Parcours fonctionnels Admin
 
@@ -70,7 +77,7 @@ Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus
 |---|---|---|---|
 | Base de test et garde-fous | À compléter | À compléter | À compléter |
 | Build final | À compléter | À compléter | À compléter |
-| Tests automatisés | À compléter | Fichier TRX | À compléter |
+| Tests automatisés | 29 réussis, 0 échoué, 0 ignoré; code 0 | Sortie VSTest du 10/12/2026 | Aucun échec observé |
 | Parcours Admin | À compléter | À compléter | À compléter |
 | Parcours Web | À compléter | À compléter | À compléter |
 | PDF et QR | À compléter | À compléter | À compléter |

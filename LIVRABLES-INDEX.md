@@ -21,14 +21,14 @@
 
 - Le **10 décembre 2026**, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
 - Ce build n’exécute pas les tests xUnit ni les parcours fonctionnels.
-- Conformément à la consigne de l’équipe, les tests automatisés et la régression finale sont différés à T12.
+- Le 10 décembre 2026, la suite automatisée T12 a réussi : **29 tests, 0 échec, 0 ignoré**. Les parcours manuels et SMTP isolé restent à effectuer.
 - Les envois SMTP réels ne sont pas certifiés; ils exigent une boîte de test dédiée et une configuration locale.
 - Le dépôt Git local ne suit pas `appsettings.Local.json` ni `work/`. Les fichiers de configuration locaux et les journaux ne font pas partie des livrables.
 - Un commit local de préparation existe. Aucun dépôt distant n’est configuré et aucun contenu n’a été publié sur GitHub.
 
 ## À terminer avant le dépôt final
 
-- Effectuer la campagne automatisée et fonctionnelle à T12, puis reporter les résultats réels dans la matrice et le rapport.
+- Terminer les parcours manuels et SMTP isolé à T12, puis reporter les résultats réels dans la matrice et le rapport.
 - Compléter les vérifications SMTP/PDF/QR et les scénarios Admin/Web qui restent non validés.
 - Fournir l’URL du dépôt GitHub et sa visibilité pour publier les sources; contrôler une dernière fois les fichiers inclus avant l’envoi.
 - Préparer les captures et données fictives de soutenance sans exposer de secrets ni de données personnelles.
