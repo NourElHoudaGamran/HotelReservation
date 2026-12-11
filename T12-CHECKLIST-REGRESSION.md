@@ -1,6 +1,6 @@
 # T12 — Checklist de régression finale et de soutenance
 
-Cette checklist prépare et suit la campagne finale. La suite a été relancée le 11 décembre après les changements du jour (CsvHelper, Serilog, OxyPlot et message « aucun résultat »). Les parcours manuels complets, la vérification SMTP réelle/isolée et la clôture de livraison restent à effectuer. Reporter les résultats observés, y compris les échecs, avant de conclure.
+Cette checklist prépare et suit la campagne finale. La suite a été relancée le 11 décembre après les changements du jour (CsvHelper, Serilog, OxyPlot et message « aucun résultat »). Les tests automatisés et un puits SMTP local sont confirmés; les parcours manuels complets, le test SMTP/TLS externe ou isolé étendu et la clôture de livraison restent à effectuer. Reporter les résultats observés, y compris les échecs, avant de conclure.
 
 ## 1. Garde-fous avant les tests
 
@@ -17,7 +17,7 @@ Cette checklist prépare et suit la campagne finale. La suite a été relancée 
 Depuis le dossier contenant `HotelReservation.sln` :
 
 ```powershell
-dotnet build HotelReservation.sln --no-restore
+dotnet build HotelReservation.sln --no-restore --maxcpucount:1
 dotnet test Hotel.Tests/Hotel.Tests.csproj --no-build --logger "trx;LogFileName=T12-tests.trx"
 ```
 
@@ -34,7 +34,7 @@ Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus
 - Confirmation de clôture le 11 décembre : la même commande a été relancée avec accès au service MySQL local et a réussi : **35 réussis, 0 échoué, 0 ignoré**, code de sortie **0**, durée **7 s**. Un premier lancement dans le sandbox a expiré sur l’accès local MySQL avant les écritures; il n'est pas compté comme réussite.
 - Le test `ReservationPdf_IsGeneratedForOwnerAndDeniedToAnotherUser` vérifie maintenant que le document généré est un PDF et contient une image `/Subtype /Image` pour le QR. Test isolé : **1 réussi, 0 échec**; puis suite complète après ce changement : **35 réussis, 0 échec, 0 ignoré**, code 0, durée 6 s. Aucun décodage externe du contenu du QR n’a été réalisé.
 - Contrôle final : après fermeture de l’instance Admin lancée pour les tests, les builds individuels `Hotel.Admin`, `Hotel.Web` et `Hotel.Tests` réussissent à 0 erreur/0 avertissement. `dotnet build HotelReservation.sln --no-restore --maxcpucount:1` réussit sur les quatre projets à 0 erreur/0 avertissement. La commande exacte sans `--maxcpucount:1` retourne encore le code 1 au stade `_GetProjectReferenceTargetFrameworkProperties` de `Hotel.Admin`, sans diagnostic MSBuild affiché; ce comportement reste à investiguer, mais le code des quatre projets compile individuellement.
-- Le build complet après le dernier changement d’interface a également réussi : **0 erreur**, **0 avertissement**. L’application Web a été lancée sur la base de test et le message de résultat vide a été vérifié visuellement en affichage mobile; l’instance Admin a démarré sur sa page de connexion, sans validation visuelle du tableau de bord durant cette campagne.
+- Le build séquentiel final après le contrôle PDF/QR a réussi sur les quatre projets : **0 erreur**, **0 avertissement**. L’application Web a été lancée sur la base de test et le message de résultat vide a été vérifié visuellement en affichage mobile. La connexion Admin Test et l’affichage du tableau de bord ont été confirmés par l’utilisateur et observés dans l’arbre d’accessibilité; ces vérifications ne couvrent pas les parcours fonctionnels complets sur les binaires finaux.
 - Le test SMTP utilise un serveur factice sur 127.0.0.1, vérifie l’objet et la pièce jointe PDF, et n’envoie aucun email externe. Il ne valide pas un relais réel, TLS, l’annulation SMTP, les écrans manuels, le décodage externe du QR code ni la publication GitHub.
 
 ## Confirmations visuelles antérieures
