@@ -21,8 +21,8 @@
 ## Vérifications établies
 
 - Le **11 décembre 2026**, après l’ajout des outils demandés par V6, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
-- Ce build n’exécute pas les tests xUnit ni les parcours fonctionnels.
-- La suite automatisée avait enregistré **35 tests réussis, 0 échec, 0 ignoré** le 10 décembre. Elle n’a pas été relancée après les changements de ce jour; la campagne finale doit confirmer qu’elle reste verte.
+- Ce build n’exécute pas les tests xUnit ni les parcours fonctionnels. Lors du contrôle final du 11 décembre, chacun des projets et le build solution séquentiel (`--maxcpucount:1`) compilent avec 0 erreur et 0 avertissement. La commande demandée sans option parallèle retourne code 1 sans diagnostic MSBuild exploitable au stade de résolution des références WPF. L’instance de test a été fermée avant le build final; le verrou n’est plus actif.
+- La suite automatisée a été relancée le 11 décembre : **35 tests réussis, 0 échec, 0 ignoré**, code de sortie 0, sur `HotelReservationDB_Test` après autorisation d’accès au service MySQL local.
 - Les envois SMTP réels ne sont pas certifiés; ils exigent une boîte de test dédiée et une configuration locale.
 - Le dépôt Git local ne suit pas `appsettings.Local.json` ni `work/`. Les fichiers de configuration locaux et les journaux ne font pas partie des livrables.
 - Un commit local de préparation existe. Le remote local `origin` pointe vers le dépôt GitHub privé `NourElHoudaGamran/HotelReservation`; le dépôt distant est encore vide et aucun contenu n’y a été publié.
