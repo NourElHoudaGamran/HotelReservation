@@ -4,26 +4,47 @@
 }
 <section class="auth-card">
     <h1>Confirmer votre séjour</h1>
+    <form action="@Url.Action("Book", "Catalog")" method="get" id="quote-form">
+        <input type="hidden" name="typeId" value="@Model.TypeChambreId" />
+        <label for="quote-arrivee">Date d’arrivée</label>
+        <input id="quote-arrivee" name="arrivee" type="date" value="@Model.Arrivee.ToString("yyyy-MM-dd")" required />
+        <label for="quote-depart">Date de départ</label>
+        <input id="quote-depart" name="depart" type="date" value="@Model.Depart.ToString("yyyy-MM-dd")" required />
+        <label for="quote-personnes">Nombre de personnes</label>
+        <input id="quote-personnes" name="personnes" type="number" min="1" max="20" value="@Model.Personnes" required />
+        <button type="submit" class="button-secondary">Vérifier la disponibilité et le tarif</button>
+    </form>
+
     @if (Model.Quote is { } quote)
     {
-        <div class="quote-summary">
+        <div class="quote-summary" role="status" aria-live="polite">
             <strong>@quote.TypeNom</strong>
             <span>@quote.Nuits nuit(s) × @Hotel.Data.Services.MoroccanMoney.Format(quote.TarifParNuit)</span>
             <strong>Estimation totale @Hotel.Data.Services.MoroccanMoney.Format(quote.Total)</strong>
         </div>
+        <form asp-action="Book" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <input asp-for="TypeChambreId" type="hidden" />
+            <input asp-for="Arrivee" type="hidden" />
+            <input asp-for="Depart" type="hidden" />
+            <input asp-for="Personnes" type="hidden" />
+            <p class="muted">Le prix définitif et la chambre attribuée seront confirmés après vérification des disponibilités.</p>
+            <button id="confirm-booking" type="submit">Confirmer la réservation</button>
+        </form>
     }
     else
     {
         <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
         <p class="field-error">Les dates, la capacité ou la disponibilité de ce type de chambre doivent être vérifiées.</p>
     }
-    <form asp-action="Book" method="post">
-        @if (Model.Quote is not null) { <div asp-validation-summary="ModelOnly" class="validation-summary"></div> }
-        <input asp-for="TypeChambreId" type="hidden" />
-        <label asp-for="Arrivee">Date d’arrivée</label><input asp-for="Arrivee" />
-        <label asp-for="Depart">Date de départ</label><input asp-for="Depart" />
-        <label asp-for="Personnes">Nombre de personnes</label><input asp-for="Personnes" min="1" />
-        <p class="muted">Le prix définitif et la chambre attribuée seront confirmés après vérification des disponibilités.</p>
-        <button type="submit" disabled="@(Model.Quote is null)">Confirmer la réservation</button>
-    </form>
 </section>
+<script>
+    (() => {
+        const quoteForm = document.getElementById('quote-form');
+        const confirmation = document.getElementById('confirm-booking');
+        quoteForm?.querySelectorAll('input:not([type="hidden"])').forEach(input => {
+            input.addEventListener('input', () => { if (confirmation) confirmation.disabled = true; });
+            input.addEventListener('change', () => { if (confirmation) confirmation.disabled = true; });
+        });
+    })();
+</script>

@@ -72,10 +72,17 @@ public class CatalogController(ReservationManagementService reservations,
         try
         {
             var pdf = await documents.GeneratePdfAsync(result.Code!, token);
-            var email = User.FindFirstValue(ClaimTypes.Email);
-            if (pdf is null || string.IsNullOrWhiteSpace(email) ||
-                !await emailSender.SendReservationConfirmationAsync(email, result.Code!, pdf, token))
-                bookingMessage = "La réservation est confirmée, mais le PDF ou l’email de confirmation n’a pas pu être préparé. Contactez l’hôtel si nécessaire.";
+            if (pdf is null)
+            {
+                bookingMessage = "La réservation est confirmée, mais le bon PDF n’a pas pu être généré. Contactez l’hôtel si nécessaire.";
+            }
+            else
+            {
+                var email = User.FindFirstValue(ClaimTypes.Email);
+                if (string.IsNullOrWhiteSpace(email) ||
+                    !await emailSender.SendReservationConfirmationAsync(email, result.Code!, pdf, token))
+                    bookingMessage = "La réservation est confirmée et le bon PDF est disponible dans Mes réservations, mais l’email de confirmation n’a pas été envoyé.";
+            }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -83,7 +90,7 @@ public class CatalogController(ReservationManagementService reservations,
         }
         catch
         {
-            bookingMessage = "La réservation est confirmée, mais le PDF ou l’email de confirmation n’a pas pu être préparé. Contactez l’hôtel si nécessaire.";
+            bookingMessage = "La réservation est confirmée, mais le bon PDF ou l’email de confirmation a rencontré une erreur. Consultez Mes réservations ou contactez l’hôtel.";
         }
         TempData["ReservationCode"] = result.Code;
         if (!string.IsNullOrWhiteSpace(bookingMessage)) TempData["ReservationMessage"] = bookingMessage;
