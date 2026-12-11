@@ -593,6 +593,8 @@ public sealed class HotelServiceIntegrationTests(MySqlTestDatabase database)
         Assert.Equal(reservation.Code, ownerDocument.Code);
         Assert.True(ownerDocument.Content.Length > 1000);
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(ownerDocument.Content, 0, 4));
+        Assert.Contains("/Subtype /Image", System.Text.Encoding.Latin1.GetString(ownerDocument.Content),
+            StringComparison.Ordinal);
         Assert.Null(otherUserDocument);
         Assert.NotNull(adminDocument);
         Assert.Equal("%PDF", System.Text.Encoding.ASCII.GetString(adminDocument, 0, 4));
