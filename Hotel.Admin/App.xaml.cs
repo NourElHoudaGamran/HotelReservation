@@ -8,6 +8,7 @@ using Hotel.Data.Logging;
 using Hotel.Data.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Serilog;
 
 namespace Hotel.Admin;
 
@@ -37,9 +38,14 @@ public partial class App : Application
             services.AddScoped<AsyncRequestQueue>();
             services.AddSingleton(EmailSettingsResolver.Resolve());
             services.AddTransient<SmtpEmailSender>();
-            services.AddSingleton<ILoggerProvider>(_ => new HotelFileLoggerProvider(
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HotelReservation", "Logs")));
-            services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Information));
+            var fileLogger = HotelLogging.CreateFileLogger(
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HotelReservation", "Logs"));
+            services.AddLogging(logging =>
+            {
+                logging.ClearProviders();
+                logging.SetMinimumLevel(LogLevel.Information);
+                logging.AddSerilog(fileLogger, dispose: true);
+            });
             _services = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 

@@ -1,6 +1,6 @@
 # Index des livrables — HotelReservation
 
-État préparé le **10 décembre 2026** pour le mini-projet .NET 2026–2027.
+État préparé le **11 décembre 2026** pour le mini-projet .NET 2026–2027.
 
 ## Contenu remis
 
@@ -14,14 +14,15 @@
 | Installation et configuration | `README.md` | Prérequis, lancement, MySQL, SMTP et protections locales. |
 | Parcours de démonstration | `GUIDE-DEMONSTRATION.md` | Scénarios Admin et client, précautions de démonstration. |
 | Architecture et limites | `RAPPORT-TECHNIQUE.md` | Architecture, modèle de données, sécurité et limites de validation. |
+| Guide utilisateur et conformité | `GUIDE-FONCTIONNALITES-ET-OUTILS.md` | Parcours des écrans, fonctions existantes, outils techniques et comparaison V6. |
 | Traçabilité des exigences | `Hotel.Tests/MATRICE-TESTS.md` | État de couverture et vérifications restantes. |
 | Plan de régression finale | `T12-CHECKLIST-REGRESSION.md` | Ordre des contrôles, garde-fous et tableau de résultats; aucun test n’est marqué exécuté par avance. |
 
 ## Vérifications établies
 
-- Le **10 décembre 2026**, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
+- Le **11 décembre 2026**, après l’ajout des outils demandés par V6, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
 - Ce build n’exécute pas les tests xUnit ni les parcours fonctionnels.
-- Le 10 décembre 2026, après l’ajout des contrôles SMTP/logs et du puits SMTP local, la suite T12 a réussi : **35 tests, 0 échec, 0 ignoré**; le build complet est à **0 erreur et 0 avertissement**. Les parcours manuels et le relais SMTP réel restent à vérifier.
+- La suite automatisée avait enregistré **35 tests réussis, 0 échec, 0 ignoré** le 10 décembre. Elle n’a pas été relancée après les changements de ce jour; la campagne finale doit confirmer qu’elle reste verte.
 - Les envois SMTP réels ne sont pas certifiés; ils exigent une boîte de test dédiée et une configuration locale.
 - Le dépôt Git local ne suit pas `appsettings.Local.json` ni `work/`. Les fichiers de configuration locaux et les journaux ne font pas partie des livrables.
 - Un commit local de préparation existe. Le remote local `origin` pointe vers le dépôt GitHub privé `NourElHoudaGamran/HotelReservation`; le dépôt distant est encore vide et aucun contenu n’y a été publié.

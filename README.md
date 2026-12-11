@@ -27,6 +27,7 @@ HotelReservation/
 ├── RAPPORT-TECHNIQUE.md        Architecture, sécurité et limites de validation
 ├── LIVRABLES-INDEX.md          Inventaire et état de préparation à la remise
 ├── T12-CHECKLIST-REGRESSION.md Contrôles finaux à exécuter avant clôture
+├── GUIDE-FONCTIONNALITES-ET-OUTILS.md Navigation, fonctionnalités et comparaison avec V6
 ├── .config/dotnet-tools.json   Outil dotnet-ef 9.0.0 (dotnet tool restore)
 ├── scripts/create-database.sql Création de la base vide (facultatif)
 ├── Hotel.Data/                 Bibliothèque métier et accès MySQL (net10.0)
@@ -72,23 +73,29 @@ Hotel.Admin ──► Hotel.Data ◄── Hotel.Web
 | Accès aux données | Entity Framework Core 9.x (Code First + Migrations) |
 | Fournisseur MySQL | Pomelo.EntityFrameworkCore.MySql 9.x |
 | Emails / PDF / QR Code | MailKit / QuestPDF / QRCoder |
-| Excel | ClosedXML |
-| Logs | Fournisseur de fichiers local partagé |
+| Excel / CSV | ClosedXML / CsvHelper |
+| Graphique WPF | OxyPlot |
+| Logs | Serilog (fichiers locaux avec masquage des secrets) |
 
-### Packages de production (Hotel.Data)
+### Principales dépendances de production
 
-| Package | Version |
-|---|---|
-| Microsoft.EntityFrameworkCore | 9.0.0 |
-| Microsoft.EntityFrameworkCore.Design | 9.0.0 |
-| Pomelo.EntityFrameworkCore.MySql | 9.0.0 |
-| MySqlConnector | 2.6.2 |
-| MailKit | 5.0.0 |
-| QRCoder | 1.6.0 |
-| QuestPDF | 2026.9.2 |
-| ClosedXML | 0.105.1 |
+| Package | Version | Projet |
+|---|---|---|
+| Microsoft.EntityFrameworkCore | 9.0.0 | Hotel.Data |
+| Microsoft.EntityFrameworkCore.Design | 9.0.0 | Hotel.Data, Hotel.Web |
+| Pomelo.EntityFrameworkCore.MySql | 9.0.0 | Hotel.Data |
+| MySqlConnector | 2.6.2 | Hotel.Data |
+| MailKit | 5.0.0 | Hotel.Data |
+| QRCoder | 1.6.0 | Hotel.Data |
+| QuestPDF | 2026.9.2 | Hotel.Data |
+| ClosedXML | 0.105.1 | Hotel.Data |
+| CsvHelper | 33.1.0 | Hotel.Data |
+| OxyPlot.Wpf | 2.2.0 | Hotel.Admin |
+| Serilog.AspNetCore | 10.0.0 | Hotel.Web |
+| Serilog.Extensions.Logging | 10.0.0 | Hotel.Data |
+| Serilog.Sinks.File | 8.0.0 | Hotel.Data |
 
-Versions inchangées depuis la Tâche 01. Ne pas mélanger EF Core 9 et EF Core 10. Les autres bibliothèques seront ajoutées au fur et à mesure des fonctionnalités.
+EF Core 9, Pomelo 9 et MySqlConnector 2.6.2 sont conservés. CsvHelper, OxyPlot et Serilog ont été ajoutés pour correspondre aux outils recommandés dans le cahier V6. Ne pas mélanger EF Core 9 et EF Core 10.
 
 ### Langue et devise
 

@@ -1,7 +1,7 @@
 # Rapport technique — HotelReservation
 
 **Projet académique .NET 2026–2027 — EMSI**  
-**État de référence : 10 décembre 2026**
+**État de référence : 11 décembre 2026**
 
 Ce document décrit l’architecture et les règles effectivement présentes dans le code source. Il distingue l’implémentation de sa validation : une fonction présente dans les sources ou compilée n’est pas, à elle seule, une fonction testée en conditions réelles.
 
@@ -24,11 +24,12 @@ La solution est composée de quatre projets :
 - **Site client :** ASP.NET Core MVC, contrôleurs, modèles de vue et vues Razor.
 - **Persistance :** Entity Framework Core 9 avec Pomelo pour MySQL 8.4. Les montants utilisent `decimal`; les dates de séjour sont modélisées par `DateOnly`.
 - **Services partagés :** authentification et gestion des comptes, clients, catalogue, réservations, paiements, tableaux de bord, import/export, documents et courrier électronique.
-- **Documents :** QuestPDF produit les bons de réservation; QRCoder crée le QR Code à partir du code de réservation; ClosedXML prend en charge les classeurs Excel.
+- **Documents et échanges :** QuestPDF produit les bons de réservation; QRCoder crée le QR Code; ClosedXML traite les classeurs Excel; CsvHelper lit et écrit les fichiers CSV.
+- **Graphiques :** OxyPlot.Wpf affiche les revenus mensuels du tableau de bord administratif en MAD.
 - **Courriels :** MailKit envoie les courriels de confirmation et d’annulation de manière asynchrone.
-- **Journalisation :** fournisseur de fichiers local, sous le dossier de données locales de l’utilisateur Windows. Hotel.Web n’ajoute pas un second fournisseur console non assaini. Les champs courants de mot de passe, jeton et clé sont masqués lorsqu’ils apparaissent dans le texte d’un journal ou d’une exception.
+- **Journalisation :** Serilog avec le sink fichier, sous le dossier de données locales de l’utilisateur Windows. Les propriétés sensibles sont masquées avant écriture et les messages/exceptions sont filtrés. La présence effective des fichiers et leur rotation restent à vérifier à T12.
 
-Les versions EF Core, Pomelo et MySqlConnector restent celles du projet. Aucune migration ni modification de package n’est créée par ce rapport.
+Les versions EF Core, Pomelo et MySqlConnector restent celles du projet. Pour suivre les outils proposés dans V6, CsvHelper, Serilog et OxyPlot ont été ajoutés; leurs versions sont documentées dans le guide des fonctionnalités et des outils. Aucune migration n’a été générée.
 
 ## 3. Modèle de données
 
@@ -82,7 +83,7 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 
 ## 7. État de validation et limites
 
-- Le 10 décembre 2026, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement**.
+- Le 11 décembre 2026, `dotnet build HotelReservation.sln --no-restore` a compilé les quatre projets avec **0 erreur et 0 avertissement** après le choix d’OxyPlot et l’alignement de Serilog sur la génération .NET 10. Le contrôle NuGet du projet Web n’a signalé aucun package vulnérable. Aucun test automatisé n’a été relancé durant cette intégration.
 - Après l’ajout des tests SMTP/logs, dont un puits SMTP factice sur `127.0.0.1` qui vérifie l’objet MIME et la pièce jointe PDF, la suite complète a réussi avec **35 tests, 0 échec et 0 ignoré** (code de sortie 0); les six tests T09 ciblés ont également réussi. Les tests d’intégration imposent `HotelReservationDB_Test` et vérifient `SELECT DATABASE()` avant leurs écritures.
 - La campagne T12 reste partielle : les parcours manuels sur les binaires actuels, un relais SMTP réel/isolé, TLS et la lecture externe du QR code ne sont pas encore validés. Le puits de test n’a émis aucun email externe. Les confirmations visuelles antérieures sont consignées comme telles et ne remplacent pas ces contrôles.
 - Le transport SMTP prend en charge STARTTLS et TLS implicite sur le port 465. Les valeurs d’exemple sont refusées comme configuration active. L’envoi réel reste dépendant d’un compte SMTP et d’une boîte de test; il n’est pas certifié par la compilation.
@@ -93,6 +94,7 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 
 - `README.md` : installation, configuration et commandes de développement.
 - `GUIDE-DEMONSTRATION.md` : déroulement conseillé de la démonstration.
+- `GUIDE-FONCTIONNALITES-ET-OUTILS.md` : navigation détaillée, état fonctionnel et comparaison au cahier V6.
 - `Hotel.Tests/MATRICE-TESTS.md` : couverture automatisée et exigences V6 à compléter.
 - `Hotel.Data/Migrations/` : migration initiale et snapshot EF Core.
 - `.gitignore` : exclusion des configurations locales, secrets, journaux, artefacts compilés et fichiers de travail.

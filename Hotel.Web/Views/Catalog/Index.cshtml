@@ -21,6 +21,19 @@
     <label asp-for="Sort">Trier par</label><select asp-for="Sort"><option value="price">Prix croissant</option><option value="price_desc">Prix décroissant</option><option value="name">Nom</option></select>
     <button type="submit">Rechercher</button>
 </form>
+@if (ViewData.ModelState.IsValid && Model.Types.Items.Count == 0)
+{
+    <p class="empty-state" role="status">
+        @if (Model.Arrivee.HasValue && Model.Depart.HasValue)
+        {
+            <text>Aucun type de chambre n’est disponible pour ces dates et ce nombre de voyageurs. Modifie tes critères puis relance la recherche.</text>
+        }
+        else
+        {
+            <text>Aucun type de chambre n’est disponible pour le moment.</text>
+        }
+    </p>
+}
 <section class="room-grid">
 @foreach (var room in Model.Types.Items)
 {

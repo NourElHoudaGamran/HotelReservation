@@ -1,5 +1,8 @@
 using System.Globalization;
 using System.Text;
+using CsvHelper;
+using CsvHelper.Configuration;
+using CsvHelper.Configuration.Attributes;
 using Hotel.Data.Data;
 using Hotel.Data.Models;
 using Hotel.Data.Models.Enums;
@@ -37,19 +40,13 @@ public sealed class ImportExportService(HotelDbContext db)
 
     public async Task<ImportReport> ImportClientsCsvAsync(TextReader input, CancellationToken token = default)
     {
-        var parsed = ParseCsv(input);
-        var headers = parsed.FirstOrDefault() ?? [];
-        var rows = parsed.Skip(1).Select((fields, index) =>
+        using var csv = new CsvReader(input, CreateCsvConfiguration());
+        var rows = new List<(int Number, ClientImportRow Row)>();
+        if (csv.Read())
         {
-            var values = headers.Select((header, i) => (header, Value: i < fields.Count ? fields[i] : string.Empty))
-                .ToDictionary(item => item.header, item => item.Value, StringComparer.OrdinalIgnoreCase);
-            return (Number: index + 2, Row: new ClientImportRow
-            {
-                Nom = Read(values, "Nom"), Prenom = Read(values, "Prenom", "Prénom"), Email = Read(values, "Email"),
-                Telephone = Read(values, "Telephone", "Téléphone"),
-                NumeroPieceIdentite = Read(values, "NumeroPieceIdentite", "NumeroPiece", "Pièce d'identité")
-            });
-        });
+            csv.ReadHeader();
+            while (csv.Read()) rows.Add((csv.Parser.Row, csv.GetRecord<ClientImportRow>()));
+        }
         return await ImportClientsAsync(rows, token);
     }
 
@@ -69,18 +66,13 @@ public sealed class ImportExportService(HotelDbContext db)
 
     public async Task<ImportReport> ImportRoomsCsvAsync(TextReader input, CancellationToken token = default)
     {
-        var parsed = ParseCsv(input);
-        var headers = parsed.FirstOrDefault() ?? [];
-        var rows = parsed.Skip(1).Select((fields, index) =>
+        using var csv = new CsvReader(input, CreateCsvConfiguration());
+        var rows = new List<(int Number, RoomImportRow Row)>();
+        if (csv.Read())
         {
-            var values = headers.Select((header, i) => (header, Value: i < fields.Count ? fields[i] : string.Empty))
-                .ToDictionary(item => item.header, item => item.Value, StringComparer.OrdinalIgnoreCase);
-            return (Number: index + 2, Row: new RoomImportRow
-            {
-                Numero = Read(values, "Numero", "Numéro"), Etage = Read(values, "Etage", "Étage"),
-                TypeChambreId = Read(values, "TypeChambreId", "TypeId"), Etat = Read(values, "Etat", "État")
-            });
-        });
+            csv.ReadHeader();
+            while (csv.Read()) rows.Add((csv.Parser.Row, csv.GetRecord<RoomImportRow>()));
+        }
         return await ImportRoomsAsync(rows, token);
     }
 
@@ -161,75 +153,40 @@ public sealed class ImportExportService(HotelDbContext db)
             workbook.SaveAs(stream);
             return stream.ToArray();
         }
-        var properties = typeof(T).GetProperties();
-        var output = new StringBuilder();
-        output.AppendLine(string.Join(',', properties.Select(property => EscapeCsv(property.Name))));
-        foreach (var row in rows)
-            output.AppendLine(string.Join(',', properties.Select(property => EscapeCsv(
-                Convert.ToString(property.GetValue(row), CultureInfo.InvariantCulture) ?? string.Empty,
-                protectFormula: property.PropertyType == typeof(string)))));
-        return new System.Text.UTF8Encoding(true).GetBytes(output.ToString());
+        using var csvStream = new MemoryStream();
+        using (var textWriter = new StreamWriter(csvStream, new UTF8Encoding(true), bufferSize: 1024, leaveOpen: true))
+        using (var csv = new CsvWriter(textWriter, CreateCsvConfiguration(detectDelimiter: false)))
+            csv.WriteRecords(rows);
+        return csvStream.ToArray();
     }
+
+    private static CsvConfiguration CreateCsvConfiguration(bool detectDelimiter = true) => new(CultureInfo.InvariantCulture)
+    {
+        HasHeaderRecord = true,
+        DetectDelimiter = detectDelimiter,
+        TrimOptions = TrimOptions.Trim,
+        InjectionOptions = InjectionOptions.Escape,
+        ExceptionMessagesContainRawData = false
+    };
 
     private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
-    private static string Read(IDictionary<string, string> fields, params string[] names)
-    {
-        foreach (var name in names)
-        {
-            var match = fields.FirstOrDefault(field => string.Equals(field.Key.Trim(), name, StringComparison.OrdinalIgnoreCase));
-            if (match.Key is not null) return match.Value;
-        }
-        return string.Empty;
-    }
-
-    private static string EscapeCsv(string value, bool protectFormula = false)
-    {
-        if (protectFormula)
-        {
-            var firstMeaningfulCharacter = 0;
-            while (firstMeaningfulCharacter < value.Length &&
-                   (char.IsWhiteSpace(value[firstMeaningfulCharacter]) || char.IsControl(value[firstMeaningfulCharacter])))
-                firstMeaningfulCharacter++;
-
-            if (firstMeaningfulCharacter < value.Length && value[firstMeaningfulCharacter] is '=' or '+' or '-' or '@')
-                value = "'" + value;
-        }
-
-        return $"\"{value.Replace("\"", "\"\"")}\"";
-    }
-
-    private static List<List<string>> ParseCsv(TextReader reader)
-    {
-        var rows = new List<List<string>>();
-        var row = new List<string>();
-        var field = new StringBuilder();
-        var quoted = false;
-        int code;
-        while ((code = reader.Read()) >= 0)
-        {
-            var character = (char)code;
-            if (quoted)
-            {
-                if (character == '"' && reader.Peek() == '"') { reader.Read(); field.Append('"'); }
-                else if (character == '"') quoted = false;
-                else field.Append(character);
-            }
-            else if (character == '"' && field.Length == 0) quoted = true;
-            else if (character == ',') { row.Add(field.ToString()); field.Clear(); }
-            else if (character is '\r' or '\n')
-            {
-                if (character == '\r' && reader.Peek() == '\n') reader.Read();
-                row.Add(field.ToString()); field.Clear(); rows.Add(row); row = [];
-            }
-            else field.Append(character);
-        }
-        if (field.Length > 0 || row.Count > 0) { row.Add(field.ToString()); rows.Add(row); }
-        return rows;
-    }
 }
-public sealed class ClientImportRow { public string Nom { get; set; } = ""; public string Prenom { get; set; } = ""; public string Email { get; set; } = ""; public string? Telephone { get; set; } public string? NumeroPieceIdentite { get; set; } }
-public sealed class RoomImportRow { public string Numero { get; set; } = ""; public string Etage { get; set; } = ""; public string TypeChambreId { get; set; } = ""; public string Etat { get; set; } = ""; }
+public sealed class ClientImportRow
+{
+    [Name("Nom")] public string Nom { get; set; } = "";
+    [Name("Prenom", "Prénom")] public string Prenom { get; set; } = "";
+    [Name("Email")] public string Email { get; set; } = "";
+    [Name("Telephone", "Téléphone")] public string? Telephone { get; set; }
+    [Name("NumeroPieceIdentite", "NumeroPiece", "Pièce d'identité")] public string? NumeroPieceIdentite { get; set; }
+}
+public sealed class RoomImportRow
+{
+    [Name("Numero", "Numéro")] public string Numero { get; set; } = "";
+    [Name("Etage", "Étage")] public string Etage { get; set; } = "";
+    [Name("TypeChambreId", "TypeId")] public string TypeChambreId { get; set; } = "";
+    [Name("Etat", "État")] public string Etat { get; set; } = "";
+}
 public sealed record ClientExportRow(string Nom, string Prenom, string Email, string? Telephone, string? NumeroPieceIdentite, bool Actif);
 public sealed record ReservationExportRow(string Code, string Client, string NumeroChambre, DateOnly Arrivee, DateOnly Depart, int Personnes, decimal PrixTotal, string Statut);
 public sealed record PaymentExportRow(string CodeReservation, string Client, decimal Montant, string Mode, DateTime DatePaiement);

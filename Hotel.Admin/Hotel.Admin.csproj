@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Hotel.Data\Hotel.Data.csproj" />
+    <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
   </ItemGroup>
 
 </Project>

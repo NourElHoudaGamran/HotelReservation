@@ -17,4 +17,15 @@ internal static partial class SensitiveLogRedactor
         var redacted = KeyValueSecret.Replace(value, "${key}${separator}[REDACTED]");
         return CommandLineSecret.Replace(redacted, "${key}${separator}[REDACTED]");
     }
+
+    public static bool IsSensitiveKey(string key)
+    {
+        var normalized = key.Replace("_", string.Empty, StringComparison.Ordinal)
+            .Replace("-", string.Empty, StringComparison.Ordinal);
+        return normalized.Contains("password", StringComparison.OrdinalIgnoreCase) ||
+               normalized.Contains("pwd", StringComparison.OrdinalIgnoreCase) ||
+               normalized.Contains("secret", StringComparison.OrdinalIgnoreCase) ||
+               normalized.Contains("token", StringComparison.OrdinalIgnoreCase) ||
+               normalized.Contains("apikey", StringComparison.OrdinalIgnoreCase);
+    }
 }

@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,10 +21,10 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddSingleton(EmailSettingsResolver.Resolve(builder.Configuration));
 builder.Services.AddScoped<SmtpEmailSender>();
-// Un seul fournisseur de logs est utilisé afin que les exceptions soient toujours assainies.
 builder.Logging.ClearProviders();
-builder.Logging.AddProvider(new HotelFileLoggerProvider(
-    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HotelReservation", "Logs")));
+builder.Host.UseSerilog(HotelLogging.CreateFileLogger(
+    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HotelReservation", "Logs")),
+    dispose: true);
 var connectionString = Environment.GetEnvironmentVariable(ConnectionStringResolver.EnvironmentVariableName)
     ?? builder.Configuration.GetConnectionString(ConnectionStringResolver.ConnectionStringName);
 if (string.IsNullOrWhiteSpace(connectionString))

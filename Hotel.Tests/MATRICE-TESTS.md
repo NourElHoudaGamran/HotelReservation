@@ -8,7 +8,7 @@ Les mentions « testé » désignent les cas présents dans `Hotel.Tests`; elles
 | BO-02, RG6, RG12 | Réinitialisation mot de passe; création et listing paginé d'employés; email partagé refusé entre rôles | CRUD complet et autorisation UI |
 | BO-03, RG6, RG13, RG15 | Activation d'une fiche comptoir sans doublon; refus de création sans email; suppression avec réservation historique désactive le compte | CRUD, recherche et désactivation UI |
 | BO-04, RG4 | Validation de tarif, image principale unique, prix figé, recherche/tri/pagination des types | Gestion complète des descriptions/images sur l'écran |
-| BO-05, RG5, RG13, RG14 | Unicité numéro chambre, filtre/tri/pagination des chambres, maintenance bloquée si séjour à venir, conservation d'une chambre avec historique | Filtres UI et statut EnCours en maintenance à compléter |
+| BO-05, RG5, RG13, RG14 | Unicité numéro chambre, filtre/tri/pagination des chambres, maintenance bloquée si séjour à venir, conservation d'une chambre avec historique; le service inclut les statuts confirmés et EnCours dans le contrôle de maintenance | Rejouer le cas EnCours et valider visuellement les filtres |
 | BO-06, RG1–RG3 | Disponibilité, capacité, chevauchement et arrivée au jour de départ | Calendrier/présentation WPF et filtre complet |
 | BO-07, RG1–RG4, RG10 | Création, modification du prix/dates, transitions d'état, périodes, capacité, chevauchement, course concurrente et historique client/admin paginé | Workflow complet et statut UI |
 | BO-08, RG8–RG9 | Paiement partiel/complet, dépassement, solde, historique conservé après annulation, deux paiements concurrents sans dépassement et refus métier propre du perdant | Filtres par dates visuels |
@@ -25,11 +25,11 @@ Les mentions « testé » désignent les cas présents dans `Hotel.Tests`; elles
 | RG5 | Chambre liée à un séjour à venir ne peut passer en maintenance; état maintenance exclu de disponibilité | — |
 | RG6 | Doublon email refusé entre Admin, Employé et Client; activation client existant sans doublon | Course entre créations simultanées à couvrir ultérieurement |
 | RG8 | Montant zéro, paiement partiel, complet et excédentaire | Paiements concurrents extrêmes à ajouter si requis |
-| RG9 | Annulation client future, conservation du paiement, libération de la chambre, refus d'annulation par un autre client | Annulation après date d'arrivée et réservations déjà EnCours à compléter |
+| RG9 | Annulation client future, conservation du paiement, libération de la chambre, refus d'annulation par un autre client; le service refuse toute annulation en ligne si la date d'arrivée est atteinte ou dépassée | Rejouer les cas jour d'arrivée, après arrivée et statut EnCours |
 | RG10 | Codes uniques générés, les tests conservent chaque réservation créée | Vérification QR code distincte |
 | RG11 | Lecture de l'historique d'un autre utilisateur vide | Autorisation de chaque endpoint web à valider en T08 |
 | RG12 | Rôle requis et compte inactif refusés à l'authentification | Restriction de chaque commande UI |
 | RG13 | Client et chambre avec historique conservés/désactivés; nettoyage des fixtures strictement limité aux IDs suivis | Historique lié d'un employé et parcours complet du type de chambre à compléter |
-| RG14 | Maintenance impossible si une réservation confirmée à venir existe | Cas « en cours » à ajouter explicitement |
+| RG14 | Le service bloque la maintenance si une réservation Confirmée ou EnCours n'est pas terminée | Exécuter les deux états avec des données de test |
 | RG15 | Fixture créée avec email obligatoire | Rejet d'email absent dans chaque flux client à ajouter |
 | Section 6 (logs, SMTP asynchrone) | Test unitaire vérifiant le masquage des valeurs de mot de passe/jeton dans un message et une exception; configuration invalide refusée; confirmation MIME/PDF acceptée par un puits local | Vérifier les journaux d’exécution et TLS contre un puits SMTP dédié; aucun email réel |

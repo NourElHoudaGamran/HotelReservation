@@ -131,12 +131,11 @@ public sealed class EmailAndLoggingSafetyTests
 
         try
         {
-            using (var provider = new HotelFileLoggerProvider(directory))
-            {
-                var logger = provider.CreateLogger("T12.Security");
-                logger.LogInformation("Password={Password}; ApiToken={ApiToken}", messageSecret, messageSecret);
-                logger.LogError(new InvalidOperationException("pwd=" + exceptionSecret), "Test exception redaction");
-            }
+            var logger = HotelLogging.CreateFileLogger(directory);
+            logger.ForContext("SourceContext", "T12.Security")
+                .Information("Password={Password}; ApiToken={ApiToken}", messageSecret, messageSecret);
+            logger.Error(new InvalidOperationException("pwd=" + exceptionSecret), "Test exception redaction");
+            (logger as IDisposable)?.Dispose();
 
             var logFile = Assert.Single(Directory.GetFiles(directory, "hotel-*.log"));
             var contents = File.ReadAllText(logFile);

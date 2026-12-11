@@ -3,6 +3,9 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Hotel.Data.Services;
+using OxyPlot;
+using OxyPlot.Axes;
+using OxyPlot.Series;
 using Microsoft.Extensions.Logging;
 
 namespace Hotel.Admin.ViewModels;
@@ -17,6 +20,7 @@ public sealed class OverviewViewModel : INotifyPropertyChanged
     private string _occupancyText = string.Empty;
     private string _revenueText = string.Empty;
     private string _statusText = string.Empty;
+    private PlotModel _revenuePlot = new();
 
     public OverviewViewModel(AdminDashboardService dashboard, ILogger<OverviewViewModel> logger, AsyncRequestQueue queue)
     {
@@ -27,6 +31,7 @@ public sealed class OverviewViewModel : INotifyPropertyChanged
     }
 
     public ObservableCollection<MonthlyRevenue> MonthlyRevenues { get; } = [];
+    public PlotModel RevenuePlot { get => _revenuePlot; private set => Set(ref _revenuePlot, value); }
     public ObservableCollection<string> Statuses { get; } = [];
     public ObservableCollection<string> PopularTypes { get; } = [];
     public ObservableCollection<string> Arrivals { get; } = [];
@@ -55,6 +60,23 @@ public sealed class OverviewViewModel : INotifyPropertyChanged
             OccupancyText = $"{snapshot.TauxOccupation:N1}%";
             RevenueText = MoroccanMoney.Format(snapshot.Revenus);
             Replace(MonthlyRevenues, revenues);
+            var revenuePlot = new PlotModel { TextColor = OxyColor.FromRgb(33, 45, 61) };
+            var monthAxis = new CategoryAxis { Position = AxisPosition.Left };
+            foreach (var revenue in revenues) monthAxis.Labels.Add(revenue.MoisNom);
+            revenuePlot.Axes.Add(monthAxis);
+            revenuePlot.Axes.Add(new LinearAxis
+            {
+                Position = AxisPosition.Bottom,
+                Minimum = 0,
+                Title = "Montant (MAD)",
+                LabelFormatter = value => MoroccanMoney.Format((decimal)value),
+                MajorGridlineStyle = LineStyle.Solid,
+                MajorGridlineColor = OxyColor.FromRgb(224, 228, 232)
+            });
+            var revenueSeries = new BarSeries { FillColor = OxyColor.FromRgb(168, 59, 85), StrokeThickness = 0 };
+            foreach (var revenue in revenues) revenueSeries.Items.Add(new BarItem((double)revenue.Montant));
+            revenuePlot.Series.Add(revenueSeries);
+            RevenuePlot = revenuePlot;
             Replace(Statuses, snapshot.Statuts.Select(item => $"{item.Statut} : {item.Nombre}"));
             Replace(PopularTypes, snapshot.TypesDemandes.Select(item => $"{item.Type} : {item.Reservations} réservation(s)"));
             Replace(Arrivals, Format(snapshot.Arrivees));

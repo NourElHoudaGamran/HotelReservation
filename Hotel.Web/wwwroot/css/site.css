@@ -105,6 +105,7 @@ nav button:hover, nav button:focus-visible { color: var(--color-burgundy); backg
 .reservation-card p { margin-bottom: 0; color: var(--color-muted); }
 .button-secondary { color: #fff; background: var(--color-burgundy); border-color: var(--color-burgundy); }
 .success-message { padding: .8rem 1rem; border-radius: .5rem; color: #174c39; background: #e1eee7; }
+.empty-state { padding: 1rem 1.2rem; border: 1px solid var(--color-border); border-left: .3rem solid var(--color-berry); border-radius: .6rem; color: var(--color-ink); background: var(--color-paper); }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; }
 .pagination a, .back-link { color: var(--color-burgundy); font-weight: 700; }
 .quote-summary { display: grid; gap: .45rem; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--color-border); border-radius: .6rem; background: var(--color-paper); }

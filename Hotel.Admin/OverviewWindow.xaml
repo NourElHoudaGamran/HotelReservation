@@ -1,5 +1,7 @@
 <Window x:Class="Hotel.Admin.OverviewWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Tableau de bord" Width="1100" Height="760"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="clr-namespace:OxyPlot.Wpf;assembly=OxyPlot.Wpf"
+        Title="Tableau de bord" Width="1100" Height="760"
         MinWidth="850" MinHeight="600" WindowStartupLocation="CenterOwner">
     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="20">
         <DockPanel Margin="0,0,0,16">
@@ -15,18 +17,7 @@
         <Border Background="White" Padding="16" Margin="0,0,0,16" CornerRadius="8">
             <StackPanel>
                 <TextBlock Text="Paiements par mois" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <ItemsControl ItemsSource="{Binding MonthlyRevenues}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid Margin="0,3">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="105"/><ColumnDefinition Width="*"/><ColumnDefinition Width="115"/></Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding MoisNom}" VerticalAlignment="Center"/>
-                                <ProgressBar Grid.Column="1" Height="14" Minimum="0" Maximum="100" Value="{Binding PourcentageMaximum}" VerticalAlignment="Center"/>
-                                <TextBlock Grid.Column="2" Text="{Binding Montant, Converter={StaticResource MoroccanMoneyConverter}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <oxy:PlotView Height="245" Model="{Binding RevenuePlot}"/>
             </StackPanel>
         </Border>
         <UniformGrid Columns="3">

@@ -1,6 +1,6 @@
 # T12 — Checklist de régression finale et de soutenance
 
-Cette checklist prépare et suit la campagne finale. La suite automatisée a maintenant été exécutée; les parcours manuels, la vérification SMTP isolée et la clôture de livraison restent à effectuer. Reporter les résultats observés, y compris les échecs, avant de conclure.
+Cette checklist prépare et suit la campagne finale. La suite a été relancée le 11 décembre après les changements du jour (CsvHelper, Serilog, OxyPlot et message « aucun résultat »). Les parcours manuels complets, la vérification SMTP réelle/isolée et la clôture de livraison restent à effectuer. Reporter les résultats observés, y compris les échecs, avant de conclure.
 
 ## 1. Garde-fous avant les tests
 
@@ -29,7 +29,9 @@ Exécuter les tests MySQL uniquement après le contrôle de base cible ci-dessus
 - Après le premier ajout SMTP/logs, le groupe ciblé a réussi avec **5 réussis, 0 échec** et la suite complète avec **34 réussis, 0 échec, 0 ignoré**.
 - Après ajout du puits SMTP local, les **6 tests ciblés T09** ont réussi; le dernier build a réussi avec **0 erreur, 0 avertissement**, puis la suite complète a réussi avec **35 réussis, 0 échec, 0 ignoré**, code de sortie **0**, durée **9 s**.
 - La fixture d’intégration force `HotelReservationDB_Test`; elle vérifie `SELECT DATABASE()` et interrompt l’écriture si la base active n’est pas la base de test. Aucun test ne cible `HotelReservationDB`.
-- `dotnet build HotelReservation.sln --no-restore` après le correctif SMTP : build final réussi pour les quatre projets, **0 erreur**, **0 avertissement**. Un essai antérieur a échoué à cause du verrou du processus de démonstration PID 17200; après son arrêt, le build a réussi.
+- `dotnet build HotelReservation.sln --no-restore` le 11 décembre après l’intégration CsvHelper/Serilog/OxyPlot et l’ajout du message d’absence de résultat : build réussi pour les quatre projets, **0 erreur**, **0 avertissement**.
+- Le 11 décembre, après les changements listés ci-dessus, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore --logger "console;verbosity=minimal"` a réussi : **35 réussis, 0 échoué, 0 ignoré**, code de sortie **0**, durée **13 s**. La fixture force `HotelReservationDB_Test`, vérifie `SELECT DATABASE()` avant les écritures et limite le nettoyage aux identifiants créés par les tests.
+- Le build complet après le dernier changement d’interface a également réussi : **0 erreur**, **0 avertissement**. L’application Web a été lancée sur la base de test et le message de résultat vide a été vérifié visuellement en affichage mobile; l’instance Admin a démarré sur sa page de connexion, sans validation visuelle du tableau de bord durant cette campagne.
 - Le test SMTP utilise un serveur factice sur 127.0.0.1, vérifie l’objet et la pièce jointe PDF, et n’envoie aucun email externe. Il ne valide pas un relais réel, TLS, l’annulation SMTP, les écrans manuels, le décodage externe du QR code ni la publication GitHub.
 
 ## Confirmations visuelles antérieures
@@ -81,14 +83,14 @@ Les éléments suivants ont été confirmés par l’utilisateur pendant T04-C, 
 
 | Contrôle | Résultat observé | Preuve / référence | Anomalies |
 |---|---|---|---|
-| Base de test et garde-fous | À compléter | À compléter | À compléter |
-| Build final | À compléter | À compléter | À compléter |
-| Tests automatisés | 35 réussis, 0 échoué, 0 ignoré; code 0 | Sortie VSTest du 10/12/2026 | Aucun échec observé |
-| Parcours Admin | À compléter | À compléter | À compléter |
-| Parcours Web | À compléter | À compléter | À compléter |
+| Base de test et garde-fous | Tests limités à `HotelReservationDB_Test`; la fixture vérifie le nom avant écriture. Aucune opération de test sur `HotelReservationDB`. | `Hotel.Tests/Integration/MySqlTestDatabase.cs`; sortie des tests du 11/12 | La base principale n’a pas été modifiée par cette campagne |
+| Build final | Réussi après la dernière modification du catalogue : 0 erreur, 0 avertissement | `dotnet build HotelReservation.sln --no-restore` | Aucun blocage de compilation |
+| Tests automatisés | 35 réussis le 11/12/2026, 0 échoué, 0 ignoré; code 0 | Sortie de `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore` | Les cas manuels/externes listés ci-dessous restent à faire |
+| Parcours Admin | Fenêtre lancée sur la base de test et écran de connexion observé; tableau de bord non vérifié dans cette campagne | Capture de fenêtre / démarrage local | Connexion manuelle et contrôle visuel du graphique encore requis |
+| Parcours Web | Message « aucun résultat » vérifié précédemment à 390 × 844; le 11/12, Edge n’a pas pu joindre les instances temporaires sur 5088 et 5092 (`ERR_CONNECTION_TIMED_OUT`), y compris après liaison sur `0.0.0.0` | Vérification visuelle antérieure; essais Edge des URL locales le 11/12 | Tous les processus temporaires ont été arrêtés. La liaison entre l’environnement de commande et Edge n’est pas diagnostiquée; cet échec ne prouve pas un défaut du code ni du service MySQL |
 | PDF et QR | À compléter | À compléter | À compléter |
-| SMTP isolé | À compléter | À compléter | À compléter |
-| Journaux et secrets | À compléter | À compléter | À compléter |
-| Dépôt/livrables | À compléter | Commit / URL / archive | À compléter |
+| SMTP isolé | Puits local couvert par test unitaire; aucun courriel externe envoyé | `Hotel.Tests/Unit/EmailAndLoggingSafetyTests.cs`; matrice T07 | Relais réel/TLS/erreurs transport non testés |
+| Journaux et secrets | Config Serilog et masquage couverts au code/tests; aucun fichier journal trouvé dans le dossier attendu après les tentatives du 11/12 | `Hotel.Data/Logging/HotelLogging.cs`; test sécurité; contrôle local du dossier | Présence/rotation des journaux et contrôle d’un journal réel à compléter |
+| Dépôt/livrables | Documentation mise à jour localement; aucune publication ni commit effectués | README, rapport technique, guide, checklist | Relecture académique, archive et publication GitHub à décider |
 
 **Décision de clôture :** T12 reste ouverte tant que les contrôles applicables ne sont pas exécutés et documentés. Un build réussi ne vaut pas validation fonctionnelle.
