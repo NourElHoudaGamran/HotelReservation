@@ -1,6 +1,6 @@
-# HotelReservation
+# 4AURAS — Système de réservation hôtelière
 
-Application de gestion des réservations d'un hôtel — Mini-projet .NET 2026-2027 (EMSI).
+**4AURAS** est une application de gestion des réservations d'un hôtel — mini-projet .NET 2026-2027 (EMSI).
 Date limite de remise : **13/12/2026**. Équipe : groupe de 4 étudiants.
 
 La solution contient deux applications qui partagent la même base de données MySQL :
@@ -11,9 +11,13 @@ La solution contient deux applications qui partagent la même base de données M
 | Front-office (clients) | `Hotel.Web` | ASP.NET Core MVC | Clients |
 | Données et logique commune | `Hotel.Data` | Class Library | Utilisée par les deux |
 
-> **État du dépôt :** la solution comprend les applications WPF et MVC, la couche commune de données et un projet de tests xUnit. Les fonctions principales sont implémentées, notamment les comptes, le catalogue, les disponibilités, les réservations, les paiements, les exports PDF/QR et les interfaces d’administration. La compilation seule ne valide pas les parcours métier. Les tests fonctionnels de livraison restent à effectuer avec une configuration locale contrôlée; l’envoi SMTP réel nécessite une boîte dédiée.
+> **État de validation au 13 décembre 2026 :** les 35 tests automatisés réussissent sur `HotelReservationDB_Test`; le build Release de la solution réussit. Le dernier build Debug n’a pas pu remplacer des DLL verrouillées dans les sorties Admin/Web. L’utilisateur a confirmé visuellement le paiement et son historique, ainsi que le bon PDF/QR. Le relais SMTP réel n’a pas été configuré ni testé. L’activation Web d’un client créé au comptoir est limitée aux requêtes locales; utiliser des données fictives et ne pas exposer cette version sur Internet.
 
 Au premier démarrage de `Hotel.Admin`, si aucun compte administrateur n’existe, l’application propose de créer le premier compte. Le mot de passe est haché avant son enregistrement. La base doit déjà avoir reçu les migrations.
+
+### Limite de sécurité pour la démonstration
+
+L’activation d’un compte client créé au comptoir repose dans V6 sur la connaissance de son adresse email, sans vérification de propriété. Pour éviter qu’un visiteur distant ne prenne ce compte, le site n’autorise cette activation que depuis une adresse IP de boucle locale. L’inscription d’un nouveau compte reste disponible. Utiliser des comptes fictifs et lancer le site en local; ne pas exposer cette version sur Internet avant d’ajouter une vérification d’adresse email.
 
 ## Structure de la solution
 
@@ -23,6 +27,7 @@ HotelReservation/
 ├── global.json                 SDK .NET épinglé (10.0.402)
 ├── .gitignore / .gitattributes
 ├── README.md
+├── DIAGRAMMES.md               Classes et séquences de réservation et paiement
 ├── GUIDE-DEMONSTRATION.md      Parcours de démonstration
 ├── RAPPORT-TECHNIQUE.md        Architecture, sécurité et limites de validation
 ├── LIVRABLES-INDEX.md          Inventaire et état de préparation à la remise
@@ -124,7 +129,7 @@ En ligne de commande :
 ```powershell
 cd C:\HotelReservation\HotelReservation_V02
 dotnet restore
-dotnet build
+dotnet build HotelReservation.sln --no-restore --maxcpucount:1
 dotnet run --project Hotel.Web
 dotnet run --project Hotel.Admin
 ```
@@ -192,7 +197,7 @@ Les commits doivent inclure le dossier `Hotel.Data/Migrations/`. Ne jamais modif
 
 Avant `git add`, vérifier que les configurations locales, secrets, journaux et le contenu de `work/` sont exclus par `.gitignore`. Ne jamais committer `appsettings.Local.json`.
 
-Dépôt de l'équipe : [NourElHoudaGamran/HotelReservation](https://github.com/NourElHoudaGamran/HotelReservation) (privé). Le dépôt a été renommé le 10 décembre 2026. Le code local n'y est pas encore publié; vérifier la liste des fichiers et demander une validation explicite avant le premier push.
+Dépôt GitHub du projet **4AURAS** : [NourElHoudaGamran/HotelReservation](https://github.com/NourElHoudaGamran/HotelReservation) (dépôt privé existant). Vérifier les fichiers indexés et l’état distant avant chaque publication; ne jamais versionner les fichiers `appsettings.Local.json`.
 
 ```powershell
 cd C:\HotelReservation\HotelReservation_V02

@@ -1,6 +1,11 @@
 @model Hotel.Web.Models.CatalogSearchViewModel
+@using System.Globalization
 @{
     ViewData["Title"] = "Chambres";
+    var arrivalIso = Model.Arrivee?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var departureIso = Model.Depart?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var todayIso = DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var tomorrowIso = DateOnly.FromDateTime(DateTime.Today.AddDays(1)).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 }
 @functions {
     private static string ImageMimeType(string? fileName) => System.IO.Path.GetExtension(fileName ?? "").ToLowerInvariant() switch
@@ -53,11 +58,11 @@
             <a class="button-link button-outline" asp-action="Details" asp-route-id="@room.Id">Voir les détails et photos</a>
             @if (Model.Arrivee.HasValue && Model.Depart.HasValue)
             {
-                <a class="button-link" asp-action="Book" asp-route-typeId="@room.Id" asp-route-arrivee="@Model.Arrivee" asp-route-depart="@Model.Depart" asp-route-personnes="@Model.Personnes">Réserver</a>
+                <a class="button-link" asp-action="Book" asp-route-typeId="@room.Id" asp-route-arrivee="@arrivalIso" asp-route-depart="@departureIso" asp-route-personnes="@Model.Personnes">Réserver</a>
             }
             else
             {
-                <a class="button-link" asp-action="Index" asp-route-arrivee="@DateOnly.FromDateTime(DateTime.Today)" asp-route-depart="@DateOnly.FromDateTime(DateTime.Today.AddDays(1))" asp-route-personnes="1">Vérifier les disponibilités</a>
+                <a class="button-link" asp-action="Index" asp-route-arrivee="@todayIso" asp-route-depart="@tomorrowIso" asp-route-personnes="1">Vérifier les disponibilités</a>
             }
         </div>
     </article>
@@ -65,6 +70,6 @@
 </section>
 <nav class="pagination">
     <span>Page @Model.Types.Page / @Model.Types.PageCount</span>
-    @if (Model.Types.Page > 1) { <a asp-action="Index" asp-route-page="@(Model.Types.Page - 1)" asp-route-arrivee="@Model.Arrivee" asp-route-depart="@Model.Depart" asp-route-personnes="@Model.Personnes" asp-route-sort="@Model.Sort">Précédente</a> }
-    @if (Model.Types.Page < Model.Types.PageCount) { <a asp-action="Index" asp-route-page="@(Model.Types.Page + 1)" asp-route-arrivee="@Model.Arrivee" asp-route-depart="@Model.Depart" asp-route-personnes="@Model.Personnes" asp-route-sort="@Model.Sort">Suivante</a> }
+    @if (Model.Types.Page > 1) { <a asp-action="Index" asp-route-page="@(Model.Types.Page - 1)" asp-route-arrivee="@arrivalIso" asp-route-depart="@departureIso" asp-route-personnes="@Model.Personnes" asp-route-sort="@Model.Sort">Précédente</a> }
+    @if (Model.Types.Page < Model.Types.PageCount) { <a asp-action="Index" asp-route-page="@(Model.Types.Page + 1)" asp-route-arrivee="@arrivalIso" asp-route-depart="@departureIso" asp-route-personnes="@Model.Personnes" asp-route-sort="@Model.Sort">Suivante</a> }
 </nav>

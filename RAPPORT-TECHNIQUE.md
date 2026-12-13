@@ -1,7 +1,7 @@
-# Rapport technique — HotelReservation
+# 4AURAS — Rapport technique du projet HotelReservation
 
 **Projet académique .NET 2026–2027 — EMSI**  
-**État de référence : 11 décembre 2026**
+**État de référence : 13 décembre 2026**
 
 Ce document décrit l’architecture et les règles effectivement présentes dans le code source. Il distingue l’implémentation de sa validation : une fonction présente dans les sources ou compilée n’est pas, à elle seule, une fonction testée en conditions réelles.
 
@@ -83,15 +83,16 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 
 ## 7. État de validation et limites
 
-- Après l’intégration des outils, le build complet avait réussi avec **0 erreur et 0 avertissement**. Lors du contrôle final du 11 décembre, la suite automatisée a de nouveau réussi : **35 tests, 0 échec, 0 ignoré** (code de sortie 0); la fixture a vérifié `HotelReservationDB_Test` avant les écritures. Après fermeture de l’instance de test, les builds individuels et `dotnet build HotelReservation.sln --no-restore --maxcpucount:1` réussissent avec 0 erreur et 0 avertissement. La commande demandée sans option parallèle retourne code 1 au stade de résolution des références du projet WPF, sans diagnostic MSBuild exploitable; le mode parallèle de la solution doit être investigué.
-- Les six tests T09 ciblés avaient également réussi après l’ajout du puits SMTP factice sur `127.0.0.1`, qui vérifie l’objet MIME et la pièce jointe PDF. Le puits n’envoie aucun courriel externe.
-- Le test d’intégration PDF couvre le droit du propriétaire et le refus d’un autre compte; une assertion supplémentaire vérifie que le PDF contient une image incorporée pour le QR. Le test ciblé a réussi, puis la suite complète a encore obtenu **35/35**. Cela ne prouve pas le décodage indépendant du payload, ni l’ouverture visuelle du PDF.
-- Le téléchargement du bon depuis le compte client de test a également réussi via le navigateur; l’inspection locale limitée confirme la signature `%PDF` et l’image du QR, sans afficher le contenu du document. L’ouverture visuelle et le décodage indépendant restent à faire.
-- Le parcours Web client a été exécuté sur la base de test : connexion réussie, devis Confort recalculé pour 3 personnes et une nuit à **150 MAD**, puis création et affichage de la réservation. Le SMTP étant invalide dans cette instance, aucun email n’a été envoyé. Cette manipulation a révélé que l’édition des dates/voyageurs ne recalculait pas le devis et que le jeton antifalsification risquait d’apparaître dans l’URL. Le formulaire a été corrigé en GET de vérification séparé et POST de confirmation protégé; le bouton se désactive après modification et ne se réactive qu’après un nouveau devis valide. La vérification navigateur confirme l’URL sans jeton et l’absence d’erreur console. Le message de résultat distingue maintenant PDF et email, mais ce nouveau message reste à revoir visuellement.
-- La campagne T12 reste partielle : les parcours manuels sur les binaires actuels, un relais SMTP réel/isolé, TLS et la lecture externe du QR code ne sont pas encore validés. Le puits de test n’a émis aucun email externe. Les confirmations visuelles antérieures sont consignées comme telles et ne remplacent pas ces contrôles.
-- Le transport SMTP prend en charge STARTTLS et TLS implicite sur le port 465. Les valeurs d’exemple sont refusées comme configuration active. L’envoi réel reste dépendant d’un compte SMTP et d’une boîte de test; il n’est pas certifié par la compilation.
-- La base principale n’a pas été ciblée par la suite automatisée : la fixture force `HotelReservationDB_Test`; aucun test n’utilise la chaîne de connexion de la base principale pour ses contextes.
-- Le dépôt distant local `origin` pointe vers `https://github.com/NourElHoudaGamran/HotelReservation.git`. Le dépôt GitHub est privé et vide au 10 décembre 2026; aucun fichier du projet local n’a été publié. La publication reste une opération distincte à valider après l’inspection du contenu à envoyer.
+- Le 13 décembre, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore` a terminé avec le code **0** : **35 réussis, 0 échoué, 0 ignoré**, durée **6 s**. La fixture confirme `HotelReservationDB_Test` avec `SELECT DATABASE()` avant les écritures.
+- Après les changements du 13 décembre, Visual Studio MSBuild 18.11.1 a compilé les quatre projets en Release avec le code **0**. La commande `dotnet build HotelReservation.sln --no-restore --maxcpucount:1` a ensuite échoué en Debug parce que des DLL dans les dossiers de sortie de `Hotel.Admin` et `Hotel.Web` étaient verrouillées; aucune application n’a été terminée de force. Avant ces modifications, la compilation Debug séquentielle avait réussi avec zéro avertissement et zéro erreur.
+- L’audit NuGet en lecture seule du 13 décembre n’a signalé aucune vulnérabilité connue dans les quatre projets.
+- Le client a confirmé visuellement la réservation Web et son apparition dans l’Admin, l’enregistrement d’un paiement de **100 MAD** sur un total de **300 MAD**, un reste de **200 MAD**, ainsi que l’affichage de la ligne d’historique. Le bon PDF affiche les informations de réservation et le QR Code; le client a confirmé que le QR était bon. Aucun décodage indépendant n’a été réalisé par cette session.
+- Les captures MySQL Workbench du 13 décembre montrent les schémas `hotelreservationdb` et `hotelreservationdb_test`, les tables applicatives et une connexion sur `localhost:3306`. Aucun test d’écriture n’a visé la base principale.
+- L’inscription Web ne peut plus activer à distance un compte de client créé au comptoir en connaissant seulement son email. L’activation de ce cas est autorisée uniquement pour une connexion locale; un test d’intégration confirme le refus sans changement de hash et l’activation locale autorisée. Le site est destiné à une démonstration locale avec des données fictives tant qu’une vérification email n’est pas ajoutée.
+- Le puits SMTP de boucle locale vérifie la structure du message et la pièce jointe PDF sans émettre d’email externe. Un relais réel, le TLS de production et les erreurs d’un fournisseur SMTP n’ont pas été testés faute de configuration locale dédiée.
+- Les imports Excel et chambres, certains exports, la rotation des journaux et l’ensemble des parcours manuels listés dans `Hotel.Tests/MATRICE-TESTS.md` ne sont pas certifiés dans cette session. Les confirmations visuelles de l’utilisateur sont consignées séparément des assertions automatisées.
+- Les fichiers `appsettings.Local.json` sont ignorés par Git et aucun de ces fichiers n’est suivi ou présent dans l’historique local consulté. Le contrôle des fichiers versionnés et l’état distant doivent être relus avant publication.
+- Le dépôt `origin` est `https://github.com/NourElHoudaGamran/HotelReservation.git`. `git fetch` et `git ls-remote` ont renvoyé le code **0** sans branche distante; aucun commit final n’a encore été poussé.
 
 ## 8. Livrables de référence
 
@@ -99,6 +100,7 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 - `GUIDE-DEMONSTRATION.md` : déroulement conseillé de la démonstration.
 - `GUIDE-FONCTIONNALITES-ET-OUTILS.md` : navigation détaillée, état fonctionnel et comparaison au cahier V6.
 - `Hotel.Tests/MATRICE-TESTS.md` : couverture automatisée et exigences V6 à compléter.
+- `DIAGRAMMES.md` : diagramme de classes et séquences de réservation/paiement.
 - `Hotel.Data/Migrations/` : migration initiale et snapshot EF Core.
 - `.gitignore` : exclusion des configurations locales, secrets, journaux, artefacts compilés et fichiers de travail.
 

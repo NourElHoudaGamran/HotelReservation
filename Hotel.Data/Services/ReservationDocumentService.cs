@@ -84,7 +84,7 @@ public sealed class ReservationDocumentService(HotelDbContext db, ILogger<Reserv
             page.DefaultTextStyle(style => style.FontSize(11).FontColor("#243532"));
             page.Header().Column(column =>
             {
-                column.Item().Text("HotelReservation").FontSize(25).Bold().FontColor("#174D46");
+                column.Item().Text("4AURAS").FontSize(25).Bold().FontColor("#6C1E34");
                 column.Item().Text("BON DE RÉSERVATION").FontSize(13).SemiBold().FontColor("#A36A3D");
             });
             page.Content().PaddingVertical(24).Column(column =>
@@ -101,7 +101,7 @@ public sealed class ReservationDocumentService(HotelDbContext db, ILogger<Reserv
                 column.Item().PaddingTop(16).AlignCenter().Width(150).Image(qrImage);
                 column.Item().AlignCenter().Text("Présentez ce code à votre arrivée.").FontSize(9).FontColor(Colors.Grey.Darken1);
             });
-            page.Footer().AlignCenter().Text("Document généré par HotelReservation").FontSize(9).FontColor(Colors.Grey.Darken1);
+            page.Footer().AlignCenter().Text("Document généré par 4AURAS").FontSize(9).FontColor(Colors.Grey.Darken1);
         })).GeneratePdf();
     }
 }

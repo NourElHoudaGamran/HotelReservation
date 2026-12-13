@@ -91,7 +91,8 @@ public sealed class AuthenticationService(HotelDbContext dbContext, ILogger<Auth
 
     public async Task<RegistrationResult> RegisterClientAsync(
         RegisterClientRequest request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool allowExistingClientActivation = false)
     {
         var email = NormalizeEmail(request.Email);
         if (!IsValidRegistration(request, email))
@@ -107,6 +108,11 @@ public sealed class AuthenticationService(HotelDbContext dbContext, ILogger<Auth
             if (!user.Actif || user.Role != RoleUtilisateur.Client || !string.IsNullOrEmpty(user.MotDePasseHash))
             {
                 return RegistrationResult.EmailAlreadyUsed();
+            }
+
+            if (!allowExistingClientActivation)
+            {
+                return RegistrationResult.ActivationRestrictedToLocalDemo();
             }
 
             user.Nom = request.Nom.Trim();
@@ -220,5 +226,7 @@ public sealed record RegistrationResult(bool IsSuccessful, int? UserId, string? 
 {
     public static RegistrationResult InvalidInput() => new(false, null, "Les informations saisies ne sont pas valides.");
     public static RegistrationResult EmailAlreadyUsed() => new(false, null, "Cette adresse email est déjà utilisée.");
+    public static RegistrationResult ActivationRestrictedToLocalDemo() =>
+        new(false, null, "L’activation d’un compte créé à l’hôtel est réservée à la démonstration locale.");
     public static RegistrationResult Success(int id) => new(true, id, null);
 }

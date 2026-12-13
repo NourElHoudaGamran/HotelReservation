@@ -87,7 +87,7 @@ public sealed class EmailSettings
     public bool UseTls { get; init; } = true;
     public string Username { get; init; } = string.Empty;
     public string Password { get; init; } = string.Empty;
-    public string SenderName { get; init; } = "HotelReservation";
+    public string SenderName { get; init; } = "4AURAS";
     public string SenderAddress { get; init; } = string.Empty;
     public bool IsConfigured =>
         !string.IsNullOrWhiteSpace(Host) &&

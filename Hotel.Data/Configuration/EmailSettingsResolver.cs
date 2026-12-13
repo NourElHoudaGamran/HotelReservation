@@ -29,7 +29,7 @@ public static class EmailSettingsResolver
                     UseTls = email["UseTls"]?.GetValue<bool>() ?? true,
                     Username = email["Username"]?.GetValue<string>() ?? string.Empty,
                     Password = email["Password"]?.GetValue<string>() ?? string.Empty,
-                    SenderName = email["SenderName"]?.GetValue<string>() ?? "HotelReservation",
+                    SenderName = email["SenderName"]?.GetValue<string>() ?? "4AURAS",
                     SenderAddress = email["SenderAddress"]?.GetValue<string>() ?? string.Empty
                 };
                 break;
@@ -49,7 +49,7 @@ public static class EmailSettingsResolver
             UseTls = !bool.TryParse(email["UseTls"], out var tls) || tls,
             Username = email["Username"] ?? string.Empty,
             Password = email["Password"] ?? string.Empty,
-            SenderName = email["SenderName"] ?? "HotelReservation",
+            SenderName = email["SenderName"] ?? "4AURAS",
             SenderAddress = email["SenderAddress"] ?? string.Empty
         };
 

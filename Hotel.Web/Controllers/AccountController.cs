@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.Net;
 using Hotel.Data.Models.Enums;
 using HotelAuthenticationService = Hotel.Data.Services.AuthenticationService;
 using Hotel.Web.Models;
@@ -52,7 +53,10 @@ public class AccountController(HotelAuthenticationService authenticationService,
         if (!ModelState.IsValid) return View(model);
 
         var result = await authenticationService.RegisterClientAsync(
-            new Hotel.Data.Services.RegisterClientRequest(model.Nom, model.Prenom, model.Email, model.Password, model.Telephone), cancellationToken);
+            new Hotel.Data.Services.RegisterClientRequest(model.Nom, model.Prenom, model.Email, model.Password, model.Telephone),
+            cancellationToken,
+            allowExistingClientActivation: HttpContext.Connection.RemoteIpAddress is { } remoteAddress &&
+                IPAddress.IsLoopback(remoteAddress));
         if (!result.IsSuccessful)
         {
             ModelState.AddModelError(string.Empty, result.Error ?? "Impossible de créer le compte.");

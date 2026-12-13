@@ -4,5 +4,26 @@
              xmlns:converters="clr-namespace:Hotel.Admin.Converters">
     <Application.Resources>
         <converters:MoroccanMoneyConverter x:Key="MoroccanMoneyConverter" />
+        <SolidColorBrush x:Key="BrandBurgundy" Color="#6C1E34" />
+        <SolidColorBrush x:Key="BrandBerry" Color="#A83B55" />
+        <SolidColorBrush x:Key="BrandIvory" Color="#F5EDE8" />
+        <BitmapImage x:Key="BrandLogoIcon" UriSource="pack://application:,,,/Assets/4-auras-logo.png" />
+        <Style TargetType="{x:Type Window}">
+            <Setter Property="Background" Value="{StaticResource BrandIvory}" />
+            <Setter Property="Icon" Value="{StaticResource BrandLogoIcon}" />
+        </Style>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="{StaticResource BrandBurgundy}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource BrandBerry}" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource BrandBerry}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.55" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Application.Resources>
 </Application>

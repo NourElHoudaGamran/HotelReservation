@@ -121,12 +121,20 @@ public sealed class HotelServiceIntegrationTests(MySqlTestDatabase database)
         await database.EnsureTargetAsync();
         await db.Utilisateurs.Where(item => item.Id == fixture.ClientUserId)
             .ExecuteUpdateAsync(setters => setters.SetProperty(item => item.MotDePasseHash, (string?)null));
-        var activated = await service.RegisterClientAsync(new RegisterClientRequest(
-            "Nom modifié", "Prénom modifié", email, "Activated-Test-Password-927", "0612345678"));
+        var activationRequest = new RegisterClientRequest(
+            "Nom modifié", "Prénom modifié", email, "Activated-Test-Password-927", "0612345678");
+        var deniedRemoteActivation = await service.RegisterClientAsync(activationRequest);
+        var hashAfterDeniedAttempt = await db.Utilisateurs.AsNoTracking()
+            .Where(item => item.Id == fixture.ClientUserId)
+            .Select(item => item.MotDePasseHash)
+            .SingleAsync();
+        var activated = await service.RegisterClientAsync(activationRequest, allowExistingClientActivation: true);
         var duplicate = await service.RegisterClientAsync(new RegisterClientRequest(
             "Autre", "Compte", email, "Another-Test-Password-927", null));
 
         Assert.True(activated.IsSuccessful);
+        Assert.False(deniedRemoteActivation.IsSuccessful);
+        Assert.Null(hashAfterDeniedAttempt);
         Assert.Equal(fixture.ClientUserId, activated.UserId);
         Assert.False(duplicate.IsSuccessful);
         Assert.Equal(clientCountBefore, await db.Clients.CountAsync(item => item.UtilisateurId == fixture.ClientUserId));

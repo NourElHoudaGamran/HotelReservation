@@ -2,6 +2,7 @@
     --color-burgundy: #6c1e34;
     --color-berry: #a83b55;
     --color-dusty-rose: #d1b5aa;
+    --color-gold: #d6b177;
     --color-cream: #f2e9e1;
     --color-paper: #fffdfb;
     --color-ink: #2d2023;
@@ -34,10 +35,25 @@ body {
 }
 
 .site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
     color: var(--color-cream);
-    font-size: 1.25rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    letter-spacing: .08em;
     font-weight: 700;
     text-decoration: none;
+}
+
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--color-gold);
+    border-radius: .45rem;
+    object-fit: cover;
+    object-position: center 43%;
+    background: var(--color-burgundy);
 }
 
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem; }

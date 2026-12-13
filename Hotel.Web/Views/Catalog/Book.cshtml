@@ -13,6 +13,7 @@
         <label for="quote-personnes">Nombre de personnes</label>
         <input id="quote-personnes" name="personnes" type="number" min="1" max="20" value="@Model.Personnes" required />
         <button type="submit" class="button-secondary">Vérifier la disponibilité et le tarif</button>
+        <p id="quote-status" class="muted" aria-live="polite">Le devis se recalcule automatiquement après un changement du nombre de personnes.</p>
     </form>
 
     @if (Model.Quote is { } quote)
@@ -42,9 +43,24 @@
     (() => {
         const quoteForm = document.getElementById('quote-form');
         const confirmation = document.getElementById('confirm-booking');
+        const guestCount = document.getElementById('quote-personnes');
+        const quoteStatus = document.getElementById('quote-status');
+        let quoteTimer;
+
         quoteForm?.querySelectorAll('input:not([type="hidden"])').forEach(input => {
             input.addEventListener('input', () => { if (confirmation) confirmation.disabled = true; });
             input.addEventListener('change', () => { if (confirmation) confirmation.disabled = true; });
+        });
+
+        guestCount?.addEventListener('input', () => {
+            window.clearTimeout(quoteTimer);
+            if (!quoteForm?.checkValidity()) {
+                if (quoteStatus) quoteStatus.textContent = 'Saisissez un nombre de personnes valide pour recalculer le devis.';
+                return;
+            }
+
+            if (quoteStatus) quoteStatus.textContent = 'Recalcul du devis en cours…';
+            quoteTimer = window.setTimeout(() => quoteForm.requestSubmit(), 700);
         });
     })();
 </script>
