@@ -13,7 +13,7 @@ Le code source montre qu’une fonctionnalité est implémentée. Les tests auto
 - **À valider** : le code existe, mais les éléments disponibles ne prouvent pas encore que le parcours complet fonctionne.
 - **Écart / limite** : la portée a été réduite ou la mise en œuvre diffère du choix proposé dans V6.
 
-Clôture du 13 décembre 2026 : la solution Release compile les quatre projets avec 0 erreur/avertissement et la suite passe avec 35 tests. Le bilan individuel V6 est tenu dans `Hotel.Tests/MATRICE-TESTS.md` : 19/37 exigences validées, 18 partielles selon les preuves disponibles. Le build Debug reste bloqué par le processus `Hotel.Web.exe` qui conserve une DLL. Le SMTP réel et le décodage indépendant du QR n’ont pas été réalisés. Les essais visuels précédents sont des confirmations utilisateur et ne certifient pas les parcours non exécutés.
+Clôture du 13 décembre 2026 : la solution Release compile les quatre projets avec 0 erreur/avertissement et la suite passe avec 35 tests. Le bilan individuel V6 est tenu dans `Hotel.Tests/MATRICE-TESTS.md` : 22/37 exigences validées, 15 partielles selon les preuves disponibles. Le build Debug de Web reste bloqué par une DLL verrouillée par un processus non identifié; aucune application n’a été terminée de force. Le SMTP réel n’a pas été exécuté. Le QR du PDF de test a été décodé indépendamment et comparé au code de réservation.
 
 ## 1. Démarrer et se repérer
 
@@ -74,28 +74,28 @@ Le site ne débite pas de carte et ne traite pas de paiement en ligne. Le paieme
 | BO-03 | Fiches clients et historique | **Partielle.** Écrans, recherche, services de création/modification/activation et historique présents ; couverture automatisée de cas représentatifs. Parcours complet à refaire à T12. |
 | BO-04 | Types, descriptions, capacité, tarifs et images | **Partielle.** Le code gère types, plusieurs images et image principale. Deux images de données fictives ont été visibles dans l’écran Types et chambres ; la sélection des fichiers a d’abord posé une difficulté et l’ajout visuel complet reste à reconfirmer. |
 | BO-05 | Chambres physiques, type, étage, état | **Partielle.** Gestion et recherche/tri/pagination présentes ; les services couvrent unicité et règles de maintenance. Le scénario complet de maintenance est à valider visuellement. |
-| BO-06 | Disponibilités par dates et capacité | **Confirmée sur quelques scénarios.** Recherche et filtres sont codés. Le site a affiché seulement la Suite pour une recherche de quatre personnes, et aucun type pour cinq personnes, sans erreur, selon le retour utilisateur. Cela ne valide pas tous les cas de dates/capacité ni toute la vue WPF. |
+| BO-06 | Disponibilités par dates et capacité | **Validée selon la matrice V6.** Recherche par dates/capacité et grilles Admin confirmées; l’utilisatrice a vu seulement la Suite pour quatre personnes et aucun type pour cinq, sans erreur; règles de base couvertes par tests. |
 | BO-07 | Réservations, prix, code, états, arrivée/départ | **Partielle.** Les services contrôlent disponibilité, prix, transitions et mise à jour ; les tests couvrent des règles métier et la concurrence. Le parcours complet de réservation au comptoir n’a pas été confirmé à la régression finale. |
-| BO-08 | Paiements partiels, solde, historique | **Partielle avec retour visuel antérieur positif.** Calculs et contrôles de dépassement existent ; tests d’intégration couvrent paiement partiel/complet et concurrence. L’utilisatrice a confirmé que l’écran Paiements et son historique correspondaient et affichaient MAD. Il reste à rejouer les cas complets/invalides dans la régression finale. |
+| BO-08 | Paiements partiels, solde, historique | **Validée selon la matrice V6.** Paiement de 100 MAD sur 300 MAD, reste de 200 MAD et historique confirmés visuellement; tests couvrent paiement partiel/complet, dépassement et concurrence. |
 | BO-09 | Alertes : arrivées, départs et soldes dus | **Implémentée, validation partielle.** Le tableau de bord contient ces zones. Une capture antérieure montrait les soldes dus ; les indicateurs doivent être comparés à des données de test lors de T12. |
-| BO-10 | Import/export clients et chambres en CSV/Excel ; exports clients/réservations/paiements | **Partielle.** Les quatre imports et trois exports existent dans `ImportExportService`. Les tests automatisés couvrent surtout l’import CSV clients et la neutralisation des formules en export ; imports Excel/chambres et tous les exports doivent encore être essayés avec fichiers fictifs. |
-| BO-11 | QR Code de réservation | **Code présent, validation externe à faire.** Généré à partir du code unique ; lecture avec un décodeur QR indépendant non consignée. |
-| BO-12 | Bon PDF avec données et QR | **Code présent et génération couverte ; contrôle visuel incomplet.** PDF généré par le service partagé ; valider en T12 le contenu, l’ouverture, les dates, MAD et le QR décodé. |
+| BO-10 | Import/export clients et chambres en CSV/Excel ; exports clients/réservations/paiements | **Partielle.** Dix assertions temporaires couvrent quatre imports (clients/chambres en CSV/XLSX) et six exports (clients/réservations/paiements en CSV/XLSX), avec imports annulés par rollback sur la base de test. Les boîtes de dialogue WPF restent à valider. |
+| BO-11 | QR Code de réservation | **Validé sur un PDF réel de test.** Le QR a été décodé localement avec ZXing.Net et correspond exactement au code de réservation. |
+| BO-12 | Bon PDF avec données et QR | **Validé pour génération, contenu de test et QR.** PDF de la réservation de test produit et rendu localement; l’envoi externe par email avec PDF reste non testé. |
 | BO-13 | Email de confirmation/annulation asynchrone et logs d’échec | **Partielle.** MailKit et async/await sont branchés aux réservations et annulations côté WPF et Web. Les 6 tests T09 incluent un puits SMTP local qui vérifie destinataire/objet/PDF ; aucun email externe n’a été envoyé. Un relais SMTP réel, TLS, l’annulation et les erreurs de transport restent à tester. |
 | BO-14 | Occupation, revenus, statuts, types demandés | **Partielle.** Tableau de bord implémenté. L’étudiante a confirmé l’affichage corrigé en MAD sur la carte de paiements du mois et le graphique mensuel ; les calculs de tous les indicateurs doivent encore être vérifiés avec une fixture cohérente. |
-| BO-15 | Recherche, filtres, tri et pagination dans les listes | **Techniquement bien couvert, visuels historiques.** 109 assertions de tri, contrôles d’async/concurrence supplémentaires et retours visuels des grilles existent dans les rapports T04. Cela ne prouve pas tous les champs de chaque grille sur le binaire de livraison. |
+| BO-15 | Recherche, filtres, tri et pagination dans les listes | **Validée selon T04-A/B/C.** 109 assertions de tri, contrôles async/concurrence et confirmations visuelles des grilles sont consignés; voir la matrice pour les limites de couverture automatisée. |
 
 ### Front-office — exigences FO
 
 | Code | Fonction | État observé et limites |
 |---|---|---|
-| FO-01 | Inscription client et activation d’une fiche créée au comptoir | **Partielle.** Formulaire et services présents ; tests couvrent la création/activation sans doublon. Champs et règle du mot de passe ont été vus ; un compte fictif a été créé en test, mais la connexion à ce compte n’a pas été validée ensuite. |
-| FO-02 | Connexion, déconnexion et retour vers la page demandée | **À valider en parcours complet.** Contrôleur et cookie d’authentification présents, tests de service/roles disponibles ; la connexion navigateur d’un compte client n’a pas été confirmée de bout en bout. |
-| FO-03 | Catalogue, photos, recherche de disponibilité, prix, tri et pagination | **Confirmée visuellement pour le catalogue et quelques recherches.** L’utilisatrice a vu trois types de test, deux photos et 150 MAD pour le Confort ; capacité 4 → seule Suite, capacité 5 → liste vide sans erreur. Tri/pagination mobile et tous les filtres restent à couvrir. |
-| FO-04 | Réservation en ligne et attribution automatique d’une chambre | **Code et tests métier présents, parcours visuel à valider.** Aucun paiement n’est pris en ligne. La confirmation finale par le client n’est pas certifiée dans les éléments de T12. |
+| FO-01 | Inscription client et activation d’une fiche créée au comptoir | **Validée selon la matrice V6.** Inscription de test et validations couvertes; le garde-fou empêche l’activation distante d’un compte comptoir sans vérification d’adresse email. |
+| FO-02 | Connexion, déconnexion et retour vers la page demandée | **Validée selon la matrice V6.** Connexion au compte client de test confirmée; tests de rôle et de hachage disponibles. |
+| FO-03 | Catalogue, photos, recherche de disponibilité, prix, tri et pagination | **Validée selon la matrice V6.** Catalogue, détails/photos, MAD et recherches de capacité ont été confirmés; les limites restantes de responsive sont suivies séparément. |
+| FO-04 | Réservation en ligne et attribution automatique d’une chambre | **Validée sur le scénario de test.** Devis 300 MAD, réservation créée puis retrouvée dans l’Admin; l’attribution de chambre est gérée côté serveur. Aucun paiement en ligne n’est prévu. |
 | FO-05 | Email de confirmation avec bon PDF | **Partielle.** Code async et test par puits SMTP local ; envoi vers une boîte réelle non testé. |
 | FO-06 | Mes réservations, détail, annulation et protection de propriété | **Partielle.** Recherche, filtres, pagination et annulation du compte connecté implémentés ; tests d’accès/historique existent, mais l’ensemble du parcours Web doit être rejoué. |
-| FO-07 | Télécharger le bon PDF/QR | **Code présent, téléchargement et lecture QR à vérifier dans le navigateur.** |
+| FO-07 | Télécharger le bon PDF/QR | **Téléchargement et affichage confirmés par l’utilisatrice; QR du PDF de test décodé indépendamment et comparé au code.** L’envoi par email est une exigence distincte. |
 
 ### Règles métier et qualités
 
@@ -120,7 +120,7 @@ Les interfaces utilisent le français du Maroc (`fr-MA`) et les montants en MAD.
 | Logs | Serilog.AspNetCore 10.0.0, Serilog.Extensions.Logging 10.0.0, Serilog.Sinks.File 8.0.0 | Journalisation dans `%LOCALAPPDATA%\HotelReservation\Logs` avec masquage des champs sensibles. La compilation est confirmée ; présence, rotation et contenu réel des fichiers restent à vérifier à T12. |
 | Graphiques | OxyPlot.Wpf 2.2.0 | Graphique horizontal des revenus mensuels du tableau de bord WPF, valeurs formatées en MAD. Compilation confirmée ; affichage et interactions restent à valider visuellement. |
 | Tests | xUnit 2.9.3, Microsoft.NET.Test.Sdk 18.12.0, runner 4.0.2 | Tests unitaires et d’intégration MySQL, isolés sur `HotelReservationDB_Test`. |
-| Versionnement | Git local, GitHub privé | Le remote `origin` pointe sur le dépôt renommé. Au 11/12/2026, aucun code local n’a été poussé ; le dépôt distant est vide. |
+| Versionnement | Git local, GitHub privé | Le dépôt est publié sur `master`; l’identifiant distant doit être repris du contrôle de synchronisation de clôture. |
 
 V6 propose LiveCharts ou OxyPlot pour les graphiques ; OxyPlot est désormais référencé et utilisé pour les revenus mensuels du tableau de bord. Le choix de ClosedXML, CsvHelper, MailKit, QuestPDF, QRCoder et Serilog suit également les outils prévus dans la consigne.
 
@@ -144,23 +144,23 @@ Les entités principales sont `Utilisateur`, `Client`, `TypeChambre`, `ImageCham
 | Email asynchrone | **Partiellement validé** | MailKit async et test avec puits local ; aucun relais réel/TLS n’a été validé. |
 | Fichiers de logs | **Implémenté, résultat opérationnel à vérifier** | Serilog écrit des fichiers quotidiens avec rétention et masquage de secrets. Inspecter un fichier réellement produit et vérifier la rotation à T12. |
 | Import/export Excel et CSV | **Implémenté partiellement validé** | Les fonctionnalités existent ; V6 autorise des bibliothèques « ou équivalentes ». Plusieurs formats et types de données restent à tester. |
-| PDF et QR | **Implémentés, vérification finale manquante** | Génération et tests présents ; ouverture PDF et décodage QR indépendants à consigner. |
+| PDF et QR | **Vérifiés sur données fictives** | PDF produit et QR décodé indépendamment; payload égal au code de réservation. |
 | Responsive sur navigateurs courants | **CSS prévu, non démontré complètement** | Des media queries existent ; pas de campagne mobile/navigateurs documentée. |
-| GitHub et travail d’équipe à quatre | **Non clôturé** | Le dépôt est bien créé et privé, mais vide. Les sources ne sont pas publiées ; branches par fonctionnalité, Pull Requests et travail à quatre ne sont donc pas prouvés sur ce dépôt. |
+| GitHub et travail d’équipe à quatre | **Dépôt publié; collaboration d’équipe non démontrée** | Les sources sont publiées sur le dépôt privé `master`; l’historique ne prouve pas des branches/PR séparées ni la participation de quatre personnes. |
 
-**Conclusion de conformité :** les choix architecturaux principaux suivent le cahier V6 et la majorité des modules fonctionnels existe dans les sources. Il serait inexact d’annoncer une conformité finale complète : les validations de plusieurs parcours, l’email réel ou relais dédié, la lecture indépendante du QR, la couverture des imports/exports, le responsive et surtout le dépôt GitHub publié restent à clôturer. Le paiement en ligne, les remboursements et l’application mobile sont explicitement hors périmètre, et ne sont donc pas des manques.
+**Conclusion de conformité :** les choix architecturaux principaux suivent V6 et le dépôt GitHub est publié. Plusieurs parcours restent partiels, notamment SMTP réel, erreurs SMTP, dialogues WPF d’import/export, certains scénarios métier et la validation responsive complète. Le QR a été décodé indépendamment. Le paiement en ligne, les remboursements et l’application mobile restent hors périmètre.
 
 ### État des tâches de la roadmap
 
 | Tâches | État de référence |
 |---|---|
 | T01–T06 | Déclarées clôturées au fil du projet : T01 configuration MySQL, T02 audit de la base, T03 initialisation/démarrage, T04 tri BO-15, T05 changement du mot de passe Admin et T06 correction RG1. Les preuves détaillées restent dans les rapports antérieurs. |
-| T07 | Suite xUnit en place ; dernier résultat enregistré : 35/35 réussis le 10 décembre 2026. |
-| T08 | Plusieurs scénarios visuels Web ont été confirmés par l’utilisatrice ; inscription, réservation client, compte et protections doivent encore être régressés dans leur ensemble. |
-| T09 | PDF/QR, SMTP et logs implémentés ; validation SMTP externe/TLS, décodage QR et vérification des journaux restent à faire. |
+| T07 | Suite xUnit en place; 35/35 réussis lors de la clôture du 13 décembre 2026. |
+| T08 | Plusieurs scénarios visuels Web confirmés; une réservation fictive créée et retrouvée dans l’Admin sur la base de test. La campagne complète n’est pas certifiée. |
+| T09 | PDF/QR implémentés; décodage indépendant du QR confirmé. SMTP réel, annulation email et journaux d’erreur de transport restent à vérifier. |
 | T10 | Palette fr-MA et MAD appliquées ; retours visuels historiques positifs, mais couverture mobile/navigateurs non documentée. |
-| T11 | Dépôt renommé, remote configuré et documentation préparée. Dépôt GitHub encore vide : publication, branches d’équipe et PR en attente. |
-| T12 | Campagne de régression et soutenance non clôturées ; suivre la checklist sans marquer d’avance les contrôles. |
+| T11 | Dépôt GitHub publié sur `master`; travail en branches/PR par équipe non démontré. |
+| T12 | Clôture partielle : Release et tests confirmés; QR décodé; SMTP réel, écrans d’import/export et build Debug restent à compléter. |
 
 Le cahier V6 conserve les champs « [Nom Prénom] » et « [Nom du professeur] » comme valeurs d’exemple. Ils doivent être remplacés par les vrais noms de l’équipe et de l’encadrant avant la remise si ces informations sont exigées.
 
@@ -178,10 +178,8 @@ Avant une soutenance, utiliser des comptes et réservations fictifs, vérifier l
 
 ## 6. Priorités avant de dire que le projet est terminé
 
-1. Finaliser la publication GitHub après approbation explicite et contrôle du contenu ; le dépôt est privé et vide à ce jour.
-2. Suivre `T12-CHECKLIST-REGRESSION.md` sur `HotelReservationDB_Test` et noter les résultats réellement observés.
-3. Compléter import/export CSV et Excel, PDF et lecture QR, journaux effectifs, et les parcours Web/Admin qui restent ouverts.
-4. Tester le site sur une largeur mobile et les navigateurs visés par l’équipe.
-5. Confirmer avec le professeur le format des livrables académiques attendus (rapport, présentation, captures ou archive) ; le cahier V6 ne donne pas de gabarit de remise précis.
+1. Terminer les vérifications restantes de `T12-CHECKLIST-REGRESSION.md`, en priorité SMTP si une configuration locale sûre est disponible et les dialogues WPF CSV/XLSX sur la base de test.
+2. Refaire le build Debug après l’arrêt normal de Hotel.Web; Release et 35 tests sont déjà confirmés.
+3. Confirmer avec le professeur les livrables académiques attendus; V6 mentionne le PowerPoint dans la répartition d’équipe mais ne le définit pas dans la liste BO/FO.
 
 Ne déclarer un module « fonctionnel et validé » qu’après un résultat observé et consigné, pas seulement parce qu’il compile.
