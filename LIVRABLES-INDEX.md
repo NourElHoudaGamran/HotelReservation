@@ -28,13 +28,13 @@
 - MySQL Workbench a affiché les deux schémas, `hotelreservationdb` et `hotelreservationdb_test`, sur `localhost:3306`, avec les tables du projet. Les commandes utilisées étaient `USE`, `SELECT` et `SHOW TABLES`.
 - L’activation Web d’un compte client créé au comptoir est désormais refusée hors localhost. Le test d’intégration vérifie qu’un refus ne change pas le hash et que l’activation locale autorisée continue de fonctionner.
 - Les configurations locales `appsettings.Local.json`, `work/`, `.vs/`, `bin/`, `obj/` et `TestResults/` sont exclus par `.gitignore`; aucune configuration locale n’est suivie par Git ni trouvée dans l’historique consulté.
-- Le dépôt distant n’a retourné aucune branche pendant `git fetch`/`ls-remote`; il semble vide. La publication finale reste à faire après le contrôle de la liste indexée.
+- Au moment du contrôle préalable, le dépôt distant ne retournait aucune branche. La version finale a depuis été publiée sur `origin/master` après revue de l’index.
 
 - La compilation finale Release du 13 décembre a réussi avec MSBuild 18.11.1 sur les quatre projets. `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore` a réussi avec 35 tests, 0 échec et 0 ignoré.
 - Le dernier build Debug a été bloqué par des DLL verrouillées dans les dossiers de sortie d’Admin/Web; aucune application n’a été terminée de force. Recompiler en Debug après fermeture manuelle des applications si les binaires Debug sont nécessaires.
 - Le code PDF a été testé, et l’utilisateur a confirmé visuellement le bon PDF/QR et l’historique de paiement. Cette validation utilisateur n’équivaut pas à un décodage QR indépendant.
 - Le test SMTP utilise un puits local, sans envoi externe. Un relais réel et TLS n’ont pas été validés.
-- Le dépôt Git local n’inclut pas les configurations locales ni les fichiers de travail. Le dépôt distant n’a retourné aucune branche lors de `git fetch`/`git ls-remote`; aucun push final n’a encore été exécuté.
+- Le dépôt Git local n’inclut pas les configurations locales ni les fichiers de travail. Le commit final `8f18c2b` a été poussé sur la branche `master` du dépôt GitHub privé; la branche suit maintenant `origin/master`.
 
 ## À terminer avant le dépôt final
 
