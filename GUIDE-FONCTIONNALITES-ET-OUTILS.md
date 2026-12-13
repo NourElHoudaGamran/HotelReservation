@@ -1,7 +1,7 @@
 # Guide des fonctionnalités et des outils — HotelReservation
 
 **Référence :** cahier des charges V6 et sources locales de la solution
-**État observé :** 11 décembre 2026
+**État observé :** 13 décembre 2026
 **But :** expliquer comment naviguer dans l’application, ce qu’elle contient réellement et dans quelle mesure ses choix suivent les consignes du professeur.
 
 ## Comment lire ce guide
@@ -13,7 +13,7 @@ Le code source montre qu’une fonctionnalité est implémentée. Les tests auto
 - **À valider** : le code existe, mais les éléments disponibles ne prouvent pas encore que le parcours complet fonctionne.
 - **Écart / limite** : la portée a été réduite ou la mise en œuvre diffère du choix proposé dans V6.
 
-La campagne du 10 décembre 2026 avait enregistré un build sans erreur ni avertissement et 35 tests xUnit réussis. Le 11 décembre, après l’intégration de CsvHelper, Serilog et OxyPlot, la solution compile de nouveau avec 0 erreur et 0 avertissement. Les tests automatisés n’ont pas été relancés pendant cette intégration, conformément à la demande de les réserver à la phase finale. Les essais manuels ci-dessous restent des retours antérieurs.
+Clôture du 13 décembre 2026 : la solution Release compile les quatre projets avec 0 erreur/avertissement et la suite passe avec 35 tests. Le bilan individuel V6 est tenu dans `Hotel.Tests/MATRICE-TESTS.md` : 19/37 exigences validées, 18 partielles selon les preuves disponibles. Le build Debug reste bloqué par le processus `Hotel.Web.exe` qui conserve une DLL. Le SMTP réel et le décodage indépendant du QR n’ont pas été réalisés. Les essais visuels précédents sont des confirmations utilisateur et ne certifient pas les parcours non exécutés.
 
 ## 1. Démarrer et se repérer
 

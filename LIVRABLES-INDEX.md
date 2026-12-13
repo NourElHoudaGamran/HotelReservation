@@ -21,7 +21,7 @@
 
 ## Vérifications établies
 
-- Le 13 décembre 2026, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore` a réussi : **35 tests, 0 échec, 0 ignoré**, durée **6 s**, sur `HotelReservationDB_Test`. La fixture vérifie `SELECT DATABASE()` avant les écritures.
+- Le 13 décembre 2026, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore --configuration Release` a réussi : **35 tests, 0 échec, 0 ignoré**, durée **9 s**, sur `HotelReservationDB_Test`. La fixture vérifie `SELECT DATABASE()` avant les écritures.
 - Après le correctif de sécurité et de marque, MSBuild 18.11.1 a compilé les quatre projets en Release avec le code de sortie **0**. Le build Debug a rencontré des DLL verrouillées dans les sorties `Hotel.Admin` et `Hotel.Web`; aucune application n’a été fermée de force.
 - Le contrôle NuGet en lecture seule du 13 décembre n’a signalé aucune vulnérabilité connue dans les quatre projets.
 - L’utilisateur a confirmé visuellement l’historique du paiement (300 MAD total, 100 MAD payés, 200 MAD dus) et le bon de réservation avec QR Code. L’historique du paiement affiche la ligne de 100 MAD.
@@ -34,15 +34,17 @@
 - Le dernier build Debug a été bloqué par des DLL verrouillées dans les dossiers de sortie d’Admin/Web; aucune application n’a été terminée de force. Recompiler en Debug après fermeture manuelle des applications si les binaires Debug sont nécessaires.
 - Le code PDF a été testé, et l’utilisateur a confirmé visuellement le bon PDF/QR et l’historique de paiement. Cette validation utilisateur n’équivaut pas à un décodage QR indépendant.
 - Le test SMTP utilise un puits local, sans envoi externe. Un relais réel et TLS n’ont pas été validés.
-- Le dépôt Git local n’inclut pas les configurations locales ni les fichiers de travail. Le commit final `8f18c2b` a été poussé sur la branche `master` du dépôt GitHub privé; la branche suit maintenant `origin/master`.
+- 10 assertions ciblées CSV/XLSX ont réussi dans les services d’import/export sur `HotelReservationDB_Test`; les imports ont été annulés par rollback et n’ont laissé aucune ligne.
+- Le dépôt Git local n’inclut pas les configurations locales ni les fichiers de travail. La branche `master` est publiée sur le dépôt privé et suit `origin/master`; la référence distante a été vérifiée avant cette mise à jour finale.
 
-## À terminer avant le dépôt final
+## Réserves de clôture académique
 
-- Configurer et tester un relais SMTP dédié si l’envoi réel de courriels est exigé; aucun email réel n’a été envoyé pendant ces contrôles.
-- Les imports Excel/chambres, certains exports et toutes les règles RG ne sont pas certifiés par la suite actuelle; consulter `Hotel.Tests/MATRICE-TESTS.md` et présenter le système comme une démonstration locale.
-- Le modèle ER est inclus dans `RAPPORT-TECHNIQUE.md`; les noms des membres d’équipe et les exigences de présentation PowerPoint ne sont pas présents dans le cahier fourni et n’ont pas été inventés.
-- Le cahier V6 ne définit pas de fichier PowerPoint autonome dans la liste des fonctions; le scénario de sept minutes et les réponses techniques sont fournis dans `GUIDE-DEMONSTRATION.md`. Si l’enseignant impose un diaporama ou la liste des noms, ces informations restent à ajouter.
-- Vérifier les fichiers indexés, créer le commit final puis publier sur la branche principale du dépôt privé existant.
+- Décompte strict établi dans `Hotel.Tests/MATRICE-TESTS.md` : 19 exigences fonctionnelles validées sur 37; 18 restent partielles.
+- SMTP réel et emails de confirmation/PDF et d’annulation non testés faute de réglage local; le relais doit être configuré avant une validation de bout en bout.
+- Le décodage indépendant du QR et la comparaison avec le code de réservation restent à réaliser.
+- Les services CSV/XLSX ont passé 10 assertions ciblées sur MySQL de test; les dialogues WPF de sélection/enregistrement de fichiers restent à valider visuellement. Certains cas RG restent partiels; voir la matrice détaillée.
+- Le modèle ER/MCD est dans `RAPPORT-TECHNIQUE.md`; le modèle relationnel est matérialisé par la migration et `InitialCreate.sql`. Le diagramme de classes et les séquences sont dans `DIAGRAMMES.md`. Aucun diagramme de cas d’utilisation ni PowerPoint n’a été trouvé dans le dépôt. V6 cite le PowerPoint dans la répartition d’équipe, sans le définir dans les exigences BO/FO; confirmer ce livrable auprès de l’enseignant.
+- Le dépôt GitHub privé est publié et synchronisé sur `master`; aucune visibilité n’a été modifiée.
 
 ## Roadmap officielle
 
