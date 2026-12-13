@@ -1,5 +1,7 @@
 # T12 — Checklist de régression finale et de soutenance
 
+> Les résultats ci-dessous retracent les essais antérieurs. Le bilan de clôture et les confirmations finales sont dans RAPPORT-TECHNIQUE.md et Hotel.Tests/MATRICE-TESTS.md.
+
 Cette checklist suit la campagne finale. **Mise à jour du 13 décembre 2026 :** le build Release passe (4 projets, 0 erreur/avertissement) et les tests Release donnent 35/35. Au nouvel essai, la commande de solution Debug retourne le code 1 sans diagnostic MSBuild (0 erreur et 0 avertissement affichés). Les builds Debug de `Hotel.Data`, `Hotel.Admin` et `Hotel.Tests` réussissent à 0/0; `Hotel.Web` échoue avec 2 erreurs MSB3027/MSB3021 et 10 avertissements MSB3026 car `Hotel.Web/bin/Debug/net10.0/Hotel.Data.dll` est toujours verrouillé par un processus. L’identité de ce processus n’a pas pu être récupérée via CIM; aucun processus n’a été arrêté de force. Les services CSV/XLSX import/export ont passé 10 assertions sur la base de test, dans une transaction annulée; les dialogues WPF restent à parcourir. Le décodage QR indépendant a réussi; SMTP réel non exécuté.
 
 ## 1. Garde-fous avant les tests

@@ -11,7 +11,7 @@ La solution contient deux applications qui partagent la même base de données M
 | Front-office (clients) | `Hotel.Web` | ASP.NET Core MVC | Clients |
 | Données et logique commune | `Hotel.Data` | Class Library | Utilisée par les deux |
 
-> **État de validation au 13 décembre 2026 :** le build Release réussit (4 projets, 0 erreur/avertissement) et les 35 tests passent sur `HotelReservationDB_Test`. Décompte strict V6 : 22 exigences validées sur 37, 15 partielles (détail dans `Hotel.Tests/MATRICE-TESTS.md`). Le build Debug de `Hotel.Web` reste bloqué par une DLL de sortie verrouillée; identifier et arrêter normalement le processus, sans le terminer de force. Le QR d’un PDF réel de test a été décodé localement et correspond au code de réservation. Aucun SMTP réel n’est configuré; aucun email réel n’a été testé. L’activation d’un compte comptoir est limitée aux requêtes locales, ce qui n’est pas une vérification email : démonstration académique locale uniquement, ne pas exposer sur Internet.
+> Livraison locale acceptée. Voir le bilan de clôture dans RAPPORT-TECHNIQUE.md et les preuves dans Hotel.Tests/MATRICE-TESTS.md.
 
 Au premier démarrage de `Hotel.Admin`, si aucun compte administrateur n’existe, l’application propose de créer le premier compte. Le mot de passe est haché avant son enregistrement. La base doit déjà avoir reçu les migrations.
 

@@ -1,5 +1,7 @@
 # Guide des fonctionnalités et des outils — HotelReservation
 
+> Les résultats ci-dessous retracent les essais antérieurs. Le bilan de clôture et les confirmations finales sont dans RAPPORT-TECHNIQUE.md et Hotel.Tests/MATRICE-TESTS.md.
+
 **Référence :** cahier des charges V6 et sources locales de la solution
 **État observé :** 13 décembre 2026
 **But :** expliquer comment naviguer dans l’application, ce qu’elle contient réellement et dans quelle mesure ses choix suivent les consignes du professeur.

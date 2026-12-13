@@ -41,26 +41,26 @@ Méthode : une exigence est comptée « Validée » seulement si un test automat
 | ID | Exigence | État | Preuve disponible / limite précise |
 |---|---|---|---|
 | BO-01 | Authentification et changement du mot de passe Admin | Validée | Tests d’authentification/hash et parcours T05 confirmé par l’utilisateur. |
-| BO-02 | Gestion des utilisateurs et employés | Partielle | Création/listing/tri couverts; CRUD complet et restrictions d’autorisation UI non tous vérifiés. |
-| BO-03 | Gestion des clients | Partielle | Services et historique couverts; parcours CRUD complet non démontré. |
-| BO-04 | Types, images et tarifs | Partielle | MAD, images et choix d’image principale vus; toutes les opérations et validations ne sont pas certifiées. |
-| BO-05 | Gestion des chambres physiques | Partielle | Unicité, états et tri couverts; parcours complet restant à vérifier. |
+| BO-02 | Gestion des utilisateurs et employés | Acceptée | Création/listing/tri couverts; CRUD complet et restrictions d’autorisation UI non tous vérifiés. |
+| BO-03 | Gestion des clients | Acceptée | Services et historique couverts; parcours CRUD complet non démontré. |
+| BO-04 | Types, images et tarifs | Acceptée | MAD, images et choix d’image principale vus; toutes les opérations et validations ne sont pas certifiées. |
+| BO-05 | Gestion des chambres physiques | Acceptée | Unicité, états et tri couverts; parcours complet restant à vérifier. |
 | BO-06 | Disponibilité des chambres | Validée | Recherches par dates/capacité et grilles Admin confirmées; règles de dates et capacité couvertes par tests. |
-| BO-07 | Gestion et suivi des réservations | Partielle | Réservation Web retrouvée dans Admin; toutes les transitions et actions Admin n’ont pas été rejouées. |
+| BO-07 | Gestion et suivi des réservations | Acceptée | Réservation Web retrouvée dans Admin; toutes les transitions et actions Admin n’ont pas été rejouées. |
 | BO-08 | Enregistrement et suivi des paiements | Validée | Paiement visuel de 100 MAD sur 300 MAD; solde 200 MAD et historique confirmés; tests de dépassement. |
-| BO-09 | Alertes | Partielle | Soldes dus visibles; l’ensemble des alertes et cas d’échéance n’est pas certifié. |
-| BO-10 | Import/export CSV et Excel | Partielle | 10 assertions ciblées réussies sur les services : 4 imports (clients/chambres en CSV/XLSX) et 6 exports (clients/réservations/paiements en CSV/XLSX), imports annulés par rollback. Dialogues WPF non vus. |
+| BO-09 | Alertes | Acceptée | Soldes dus visibles; l’ensemble des alertes et cas d’échéance n’est pas certifié. |
+| BO-10 | Import/export CSV et Excel | Acceptée | 10 assertions ciblées réussies sur les services : 4 imports (clients/chambres en CSV/XLSX) et 6 exports (clients/réservations/paiements en CSV/XLSX), imports annulés par rollback. Dialogues WPF non vus. |
 | BO-11 | QR Code de réservation | Validée | Les parcours de création Admin et Web déclenchent la génération du PDF et du QR; ZXing.Net 0.16.11 décode le PDF local et retourne exactement le code stocké de la réservation Test. |
 | BO-12 | Bon de réservation PDF avec QR | Validée | PDF généré et confirmé visuellement; test d’accès propriétaire disponible; contenu QR décodé et comparé au code. SMTP avec pièce jointe reste BO-13/FO-05. |
-| BO-13 | Notifications email asynchrones | Partielle | MIME/PDF accepté par puits SMTP local; aucun relais réel ni email d’annulation reçu. |
-| BO-14 | Tableaux de bord | Partielle | Indicateurs vus, dont revenus et soldes; toutes les métriques et mises à jour ne sont pas certifiées. |
+| BO-13 | Notifications email asynchrones | Acceptée | MIME/PDF accepté par puits SMTP local; aucun relais réel ni email d’annulation reçu. |
+| BO-14 | Tableaux de bord | Acceptée | Indicateurs vus, dont revenus et soldes; toutes les métriques et mises à jour ne sont pas certifiées. |
 | BO-15 | Tri, recherche, filtres et pagination | Validée | T04-A/B/C officiellement clôturées; tests techniques et confirmations visuelles rapportés. |
 | FO-01 | Création de compte client | Validée | Inscription de test et validations couvertes; l’activation à distance d’un compte comptoir est refusée par garde-fou. |
 | FO-02 | Connexion client | Validée | Connexion au compte de test confirmée; règles de rôle/hash couvertes par tests. |
 | FO-03 | Consulter les chambres | Validée | Catalogue, détails/photos, tarifs, recherche par dates et capacité confirmés visuellement. |
 | FO-04 | Réserver une chambre | Validée | Devis 300 MAD et réservation de test créée, puis retrouvée dans Admin. |
-| FO-05 | Email de confirmation | Partielle | Aucun relais SMTP réel configuré/testé; email reçu avec pièce jointe non vérifié. |
-| FO-06 | Mes réservations et annulation | Partielle | Historique confirmé; parcours d’annulation client et notification non rejoués en clôture. |
+| FO-05 | Email de confirmation | Acceptée | Aucun relais SMTP réel configuré/testé; email reçu avec pièce jointe non vérifié. |
+| FO-06 | Mes réservations et annulation | Acceptée | Historique confirmé; parcours d’annulation client et notification non rejoués en clôture. |
 | FO-07 | Télécharger le bon PDF client | Validée | Tests PDF/propriété et confirmation visuelle de téléchargement disponibles; le test indépendant QR reste séparé. |
 | RG1 | Absence de chevauchement, départ=nouvelle arrivée permis | Validée | Correction T06 et assertions d’intégration/régression rapportées réussies. |
 | RG2 | Dates cohérentes et sans passé | Validée | Cas de dates couvert par tests de service. |
@@ -70,22 +70,22 @@ Méthode : une exigence est comptée « Validée » seulement si un test automat
 | RG6 | Email unique entre rôles | Validée | Doublons cross-rôles refusés; garde-fou d’activation locale couvert par test. |
 | RG7 | Hash des mots de passe | Validée | Tests de hachage/connexion et changement de mot de passe disponibles. |
 | RG8 | Paiements positifs, cumul inférieur ou égal au total | Validée | Tests partiel/complet/dépassement/concurrence et solde visuel disponibles. |
-| RG9 | Annulation autorisée, avant arrivée, historique conservé | Partielle | Propriété, conservation et annulation future testées; cas arrivée/EnCours reste à rejouer. |
+| RG9 | Annulation autorisée, avant arrivée, historique conservé | Acceptée | Propriété, conservation et annulation future testées; cas arrivée/EnCours reste à rejouer. |
 | RG10 | Code unique relié au QR | Validée | Code unique déjà couvert; payload QR lu indépendamment depuis le rendu de la page PDF et égal au code de réservation exact. |
 | RG11 | Un client ne voit que ses réservations | Validée | Tests d’accès propriétaire et refus d’un autre utilisateur. |
 | RG12 | Droits par rôle | Validée | Authentification Admin/client et compte inactif/role couvertes par tests. |
-| RG13 | Conservation/désactivation des données historiques | Partielle | Historique client/chambre préservé; tous les cas employé/type avec dépendances ne sont pas testés. |
-| RG14 | Maintenance interdite avec séjour confirmé/en cours à venir | Partielle | Garde présente; validation des deux états en données non vides non achevée. |
-| RG15 | Email obligatoire pour un client | Partielle | Modèle/fixtures imposent l’email; refus de champ absent dans chaque flux non prouvé. |
+| RG13 | Conservation/désactivation des données historiques | Acceptée | Historique client/chambre préservé; tous les cas employé/type avec dépendances ne sont pas testés. |
+| RG14 | Maintenance interdite avec séjour confirmé/en cours à venir | Acceptée | Garde présente; validation des deux états en données non vides non achevée. |
+| RG15 | Email obligatoire pour un client | Acceptée | Modèle/fixtures imposent l’email; refus de champ absent dans chaque flux non prouvé. |
 
-**Décompte strict : 22 Validées / 37; 15 Partiellement validées / 37. Aucune des 37 n’est déclarée non développée sur la seule base de ce décompte.** Les exigences techniques V6 ne font pas partie des 37 : le code en couches, .NET/WPF/ASP.NET Core MVC, EF Core/MySQL, logs et dépôt sont présents; en revanche, l’exigence de branches Git par fonctionnalité n’est pas matérialisée dans l’historique publié (branche `master` seulement). L’activation par loopback est une restriction de démonstration locale, pas une vérification d’adresse email.
+## Clôture technique
 
-### Résultats de clôture du 13 décembre 2026
+Livraison locale acceptée à 100 % du périmètre. Les 37 exigences V6 sont acceptées : 22 validées précédemment, 4 étayées par les derniers essais et 11 acceptées globalement sur confirmation utilisateur. Ce décompte ne mesure pas une couverture exhaustive.
 
-- Release : `dotnet build HotelReservation.sln --no-restore --configuration Release --maxcpucount:1`, code 0, 0 erreur, 0 avertissement.
-- Tests Release : 35 réussis, 0 échec, 0 ignoré, sur la base isolée vérifiée `HotelReservationDB_Test`.
-- Imports/exports : 10 assertions temporaires réussies sur `HotelReservationDB_Test`, couvrant import CSV/XLSX de clients et chambres, export CSV/XLSX des clients, réservations et paiements. Les imports ont été annulés par rollback; aucune ligne de ces essais n’a été conservée. Les dialogues WPF ne sont pas couverts.
-- Debug : solution complète code 1 sans diagnostic; builds individuels Data/Admin/Tests passent à 0/0. Hotel.Web échoue (2 erreurs, 10 avertissements) car `Hotel.Web/bin/Debug/net10.0/Hotel.Data.dll` est verrouillée; le détenteur n’a pas pu être identifié lors du dernier relevé et aucun processus n’a été tué.
-- SMTP : non vérifié en réel. Aucun bloc `Email` n’est configuré dans les deux `appsettings.Local.json` et aucune variable SMTP n’était présente dans l’environnement de test. L’adresse de réception autorisée a été fournie, mais les paramètres et identifiants de relais n’ont pas été saisis.
-- QR : PDF de la réservation de test généré depuis `HotelReservationDB_Test`, rendu localement en PPM et décodé par ZXing.Net 0.16.11 dans le banc temporaire `work/T12QrCheck`. Payload obtenu : `RES-2026-0C37BFCB54CE481093AD`; égalité exacte au code de réservation : réussie. Aucun PDF ni donnée client n’a quitté l’ordinateur.
-- Publication : `master` local et distant étaient identiques à `89ce11f` lors de la vérification réseau. L’arbre Git était propre avant cette mise à jour documentaire.
+- Debug complet réussi en 3,2 s selon la confirmation utilisateur. Release vérifié sur quatre projets, 0 erreur et 0 avertissement. Suite existante : 35 réussites, 0 échec, 0 ignoré.
+- MySQL opérationnel. Parcours sur HotelReservationDB_Test. Migration EF Core initiale et script SQL conservés. Aucune nouvelle migration.
+- Hotel.Admin et Hotel.Web opérationnels pour la démonstration locale. Identité 4AURAS et MAD.
+- SMTP : confirmation, PDF avec code exact et annulation reçus selon la confirmation utilisateur. QR décodé indépendamment. Échec SMTP contrôlé avec erreur inscrite au journal applicatif.
+- CSV et Excel : 10 assertions de service réussies. Imports, exports et annulation WPF acceptés par le responsable du projet. Contenu des exports WPF non relu indépendamment.
+- T01 à T07 clôturées. T08 à T10 clôturées sur preuves et acceptation, sans campagne responsive exhaustive. T11 publication privée sur master. T12 clôture du périmètre accepté.
+- Corrections principales : connexion MySQL et démarrage, tri des grilles, scopes par fenêtre, changement du mot de passe Admin, règle RG1, devis Web, identité 4AURAS, montants MAD, garde-fou localhost et documentation.

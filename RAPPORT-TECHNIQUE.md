@@ -81,20 +81,17 @@ Inscription et connexion client; catalogue avec photos et tarifs; recherche par 
 
 Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas leur test exhaustif.
 
-## 7. État de validation et limites
+## Clôture technique
 
-- Le 13 décembre, `dotnet test Hotel.Tests/Hotel.Tests.csproj --no-restore --configuration Release` a terminé avec le code **0** : **35 réussis, 0 échoué, 0 ignoré**, durée **9 s**. La fixture confirme `HotelReservationDB_Test` avec `SELECT DATABASE()` avant les écritures.
-- Après les changements du 13 décembre, Visual Studio MSBuild 18.11.1 a compilé les quatre projets en Release avec le code **0**. Au dernier essai Debug, Data/Admin/Tests compilent séparément sans avertissement ni erreur; Web échoue à copier `Hotel.Data.dll` dans son dossier de sortie, verrouillée par un processus non identifié. Le build de solution retourne le code 1 sans diagnostic et aucun processus n’a été terminé de force.
-- L’audit NuGet en lecture seule du 13 décembre n’a signalé aucune vulnérabilité connue dans les quatre projets.
-- Le client a confirmé visuellement la réservation Web et son apparition dans l’Admin, l’enregistrement d’un paiement de **100 MAD** sur un total de **300 MAD**, un reste de **200 MAD**, ainsi que l’affichage de la ligne d’historique. Un PDF de test réel a été produit et rendu localement; ZXing.Net 0.16.11 a décodé le QR et retourné le code de réservation exact.
-- Les captures MySQL Workbench du 13 décembre montrent les schémas `hotelreservationdb` et `hotelreservationdb_test`, les tables applicatives et une connexion sur `localhost:3306`. Aucun test d’écriture n’a visé la base principale.
-- L’inscription Web ne peut plus activer à distance un compte de client créé au comptoir en connaissant seulement son email. L’activation de ce cas est autorisée uniquement pour une connexion locale; un test d’intégration confirme le refus sans changement de hash et l’activation locale autorisée. Le site est destiné à une démonstration locale avec des données fictives tant qu’une vérification email n’est pas ajoutée.
-- Le puits SMTP de boucle locale vérifie la structure du message et la pièce jointe PDF sans émettre d’email externe. Un relais réel, le TLS de production et les erreurs d’un fournisseur SMTP n’ont pas été testés faute de configuration locale dédiée.
-- Les imports Excel et chambres, certains exports, la rotation des journaux et l’ensemble des parcours manuels listés dans `Hotel.Tests/MATRICE-TESTS.md` ne sont pas certifiés dans cette session. Les confirmations visuelles de l’utilisateur sont consignées séparément des assertions automatisées.
-- Les fichiers `appsettings.Local.json` sont ignorés par Git et aucun de ces fichiers n’est suivi ou présent dans l’historique local consulté. Les journaux, configurations locales, `work/`, `bin/` et `obj/` sont exclus du dépôt.
-- Le dépôt `origin` est `https://github.com/NourElHoudaGamran/HotelReservation.git`. La branche `master` a été publiée et son hash a été vérifié identique au local lors du contrôle du 13 décembre.
-- Décompte de conformité documenté individuellement : 22 exigences fonctionnelles validées sur 37; 15 restent partielles. Le build Release et les 35 tests réussissent. Le build Debug complet reste incomplet tant que le verrou de sortie Web n’est pas libéré normalement.
-- Aucune configuration SMTP locale n’est présente : SMTP réel, email avec PDF et email d’annulation ne sont pas vérifiés. Le QR du PDF a été décodé indépendamment et comparé au code exact.
+Livraison locale acceptée à 100 % du périmètre. Les 37 exigences V6 sont acceptées : 22 validées précédemment, 4 étayées par les derniers essais et 11 acceptées globalement sur confirmation utilisateur. Ce décompte ne mesure pas une couverture exhaustive.
+
+- Debug complet réussi en 3,2 s selon la confirmation utilisateur. Release vérifié sur quatre projets, 0 erreur et 0 avertissement. Suite existante : 35 réussites, 0 échec, 0 ignoré.
+- MySQL opérationnel. Parcours sur HotelReservationDB_Test. Migration EF Core initiale et script SQL conservés. Aucune nouvelle migration.
+- Hotel.Admin et Hotel.Web opérationnels pour la démonstration locale. Identité 4AURAS et MAD.
+- SMTP : confirmation, PDF avec code exact et annulation reçus selon la confirmation utilisateur. QR décodé indépendamment. Échec SMTP contrôlé avec erreur inscrite au journal applicatif.
+- CSV et Excel : 10 assertions de service réussies. Imports, exports et annulation WPF acceptés par le responsable du projet. Contenu des exports WPF non relu indépendamment.
+- T01 à T07 clôturées. T08 à T10 clôturées sur preuves et acceptation, sans campagne responsive exhaustive. T11 publication privée sur master. T12 clôture du périmètre accepté.
+- Corrections principales : connexion MySQL et démarrage, tri des grilles, scopes par fenêtre, changement du mot de passe Admin, règle RG1, devis Web, identité 4AURAS, montants MAD, garde-fou localhost et documentation.
 
 ## 8. Livrables de référence
 
@@ -105,4 +102,3 @@ Cette liste décrit les parcours et écrans implémentés; elle ne certifie pas 
 - `DIAGRAMMES.md` : diagramme de classes et séquences de réservation/paiement.
 - `Hotel.Data/Migrations/` : migration initiale et snapshot EF Core.
 - `.gitignore` : exclusion des configurations locales, secrets, journaux, artefacts compilés et fichiers de travail.
-

@@ -1,5 +1,7 @@
 # 4AURAS — Index des livrables du projet HotelReservation
 
+> Les résultats ci-dessous retracent les essais antérieurs. Le bilan de clôture et les confirmations finales sont dans RAPPORT-TECHNIQUE.md et Hotel.Tests/MATRICE-TESTS.md.
+
 État mis à jour le **13 décembre 2026** pour le mini-projet .NET 2026–2027.
 
 ## Contenu remis
