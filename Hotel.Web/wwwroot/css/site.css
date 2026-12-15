@@ -111,6 +111,115 @@ nav button:hover, nav button:focus-visible { color: var(--color-burgundy); backg
 .room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
 .room-card, .reservation-card { overflow: hidden; background: var(--color-paper); border: 1px solid var(--color-border); border-radius: .8rem; box-shadow: var(--shadow-soft); }
 .room-image { width: 100%; height: 190px; object-fit: cover; }
+.site-main:has(.home-welcome) { max-width: 1440px; }
+.home-welcome { text-align: center; }
+.home-cinema {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 325px;
+    height: clamp(370px, 63svh, 720px);
+    border: 1px solid #b6977059;
+    border-radius: clamp(.6rem, 1.5vw, 1.1rem);
+    background: #24161a;
+    box-shadow: 0 22px 55px #3c142329;
+}
+.home-film {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+.home-cinema::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #1f111739, #21121980 44%, #21121969 67%, transparent 93%);
+    pointer-events: none;
+}
+.home-cinema-title {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1rem 1rem 3rem;
+    color: #fff5e3;
+    text-shadow: 0 3px 18px #211219;
+    pointer-events: none;
+}
+.home-cinema-title h1 {
+    margin: 0;
+    color: inherit;
+    font: 400 clamp(3rem, 9vw, 8rem)/.95 Georgia, serif;
+    letter-spacing: .15em;
+    text-indent: .15em;
+}
+.home-cinema-title p {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid #d3b188;
+    font: italic clamp(1.1rem, 2.65vw, 2rem)/1.25 Georgia, serif;
+}
+.home-welcome-action { padding: clamp(1.4rem, 3vw, 2.6rem) 1rem 1rem; }
+.home-welcome-action p {
+    max-width: 42ch;
+    margin: 0 auto 1.1rem;
+    font: 400 clamp(1.05rem, 2vw, 1.3rem)/1.55 Georgia, serif;
+}
+.home-welcome-action .button-link {
+    padding: .75rem 1.2rem;
+    border-color: #9d7957;
+    background: #591a2d;
+    color: #fff5e3;
+}
+.home-welcome-action .button-link:hover,
+.home-welcome-action .button-link:focus-visible { background: #77354a; }
+.home-welcome-action .button-link span { margin-inline-start: .45rem; }
+@media (max-width: 600px) {
+    .home-cinema { height: clamp(325px, 52svh, 470px); }
+}
+.room-carousel { position: relative; background: #efe2db; }
+.room-carousel [hidden] { display: none; }
+.room-carousel .room-image { display: block; aspect-ratio: 5 / 3; height: auto; }
+.room-carousel .room-image[hidden] { display: none; }
+.room-carousel-label {
+    position: absolute;
+    top: .55rem;
+    left: .55rem;
+    padding: .25rem .55rem;
+    color: #fff;
+    background: #261219e8;
+    border-radius: .3rem;
+    font-size: .75rem;
+}
+.room-carousel-controls {
+    position: absolute;
+    bottom: .55rem;
+    right: .55rem;
+    display: flex;
+    gap: .3rem;
+}
+.room-carousel-controls button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #fff8ee;
+    border-radius: .35rem;
+    background: #261219e8;
+    color: #fff;
+    font-size: 1.2rem;
+}
+.room-carousel-controls button:hover { background: #591a2d; }
+.room-carousel-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .room-placeholder { display: grid; place-items: center; color: var(--color-burgundy); background: linear-gradient(135deg, var(--color-cream), var(--color-dusty-rose)); font-size: 1.4rem; }
 .room-info { display: grid; gap: .45rem; padding: 1rem; }
 .room-info h2, .reservation-card h2 { margin: 0; color: var(--color-burgundy); }
@@ -134,6 +243,9 @@ nav button:hover, nav button:focus-visible { color: var(--color-burgundy); backg
 .detail-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr); align-items: start; gap: 1.3rem; }
 .room-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem; }
 .room-gallery img { width: 100%; min-height: 180px; max-height: 310px; object-fit: cover; border-radius: .7rem; background: var(--color-cream); }
+.room-gallery-illustration { margin: 0; }
+.room-gallery-illustration img { display: block; }
+.room-gallery-illustration figcaption { margin-top: .35rem; font-size: .8rem; color: var(--color-muted, #654e50); }
 .detail-placeholder { min-height: 300px; border-radius: .7rem; }
 .detail-card { display: grid; gap: .5rem; padding: 1.2rem; border: 1px solid var(--color-border); border-radius: .8rem; background: var(--color-paper); box-shadow: var(--shadow-soft); }
 .detail-card p { margin: 0; }

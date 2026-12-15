@@ -1,17 +1,12 @@
 @model Hotel.Web.Models.CatalogSearchViewModel
 @using System.Globalization
+@using Hotel.Web.Models
 @{
     ViewData["Title"] = "Chambres";
     var arrivalIso = Model.Arrivee?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     var departureIso = Model.Depart?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     var todayIso = DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     var tomorrowIso = DateOnly.FromDateTime(DateTime.Today.AddDays(1)).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-}
-@functions {
-    private static string ImageMimeType(string? fileName) => System.IO.Path.GetExtension(fileName ?? "").ToLowerInvariant() switch
-    {
-        ".png" => "image/png", ".webp" => "image/webp", ".bmp" => "image/bmp", _ => "image/jpeg"
-    };
 }
 <section class="page-heading">
     <p class="eyebrow">Séjournez chez nous</p>
@@ -42,15 +37,32 @@
 <section class="room-grid">
 @foreach (var room in Model.Types.Items)
 {
+    var category = CatalogRoomPhotos.IllustrationCategory(room.Nom);
+    var mainImage = CatalogRoomPhotos.IsDemoPlaceholder(room.NomFichierImage) ? null : room.ImagePrincipale;
+    var hasMainImage = mainImage is { Length: > 0 };
     <article class="room-card">
-        @if (room.ImagePrincipale is { Length: > 0 } image)
-        {
-            <img class="room-image" src="data:@ImageMimeType(room.NomFichierImage);base64,@Convert.ToBase64String(image)" alt="Chambre @room.Nom" />
-        }
-        else
-        {
-            <div class="room-image room-placeholder">@room.Nom</div>
-        }
+        <div class="room-carousel" data-room-carousel role="group" aria-label="Photos de @room.Nom">
+            @if (mainImage is { Length: > 0 } image)
+            {
+                <img data-room-slide class="room-image" loading="lazy"
+                     src="data:@CatalogRoomPhotos.MimeType(room.NomFichierImage);base64,@Convert.ToBase64String(image)"
+                     alt="Vue de @room.Nom" />
+            }
+            @for (var photo = 1; photo <= 2; photo++)
+            {
+                <div data-room-slide hidden="@(hasMainImage || photo > 1)">
+                    <img class="room-image" loading="lazy"
+                         src="@Url.Content($"~/media/catalog/{category}-{photo}.webp")"
+                         alt="Vue illustrative @photo pour @room.Nom" />
+                    <span class="room-carousel-label">Photo d’illustration</span>
+                </div>
+            }
+            <div class="room-carousel-controls" data-room-controls hidden>
+                <button type="button" data-room-prev aria-label="Photo précédente">‹</button>
+                <button type="button" data-room-pause aria-label="Mettre le diaporama en pause">Ⅱ</button>
+                <button type="button" data-room-next aria-label="Photo suivante">›</button>
+            </div>
+        </div>
         <div class="room-info">
             <h2>@room.Nom</h2><p>@room.Description</p>
             <p class="muted">Jusqu’à @room.Capacite personne(s)</p>
@@ -73,3 +85,7 @@
     @if (Model.Types.Page > 1) { <a asp-action="Index" asp-route-page="@(Model.Types.Page - 1)" asp-route-arrivee="@arrivalIso" asp-route-depart="@departureIso" asp-route-personnes="@Model.Personnes" asp-route-sort="@Model.Sort">Précédente</a> }
     @if (Model.Types.Page < Model.Types.PageCount) { <a asp-action="Index" asp-route-page="@(Model.Types.Page + 1)" asp-route-arrivee="@arrivalIso" asp-route-depart="@departureIso" asp-route-personnes="@Model.Personnes" asp-route-sort="@Model.Sort">Suivante</a> }
 </nav>
+
+@section Scripts {
+    <script src="~/js/catalog-gallery.js" asp-append-version="true" defer></script>
+}

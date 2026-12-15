@@ -1,15 +1,14 @@
 @model Hotel.Data.Services.PublicRoomTypeDetails
+@using Hotel.Web.Models
 @{
     ViewData["Title"] = Model.Nom;
     var today = DateTime.Today;
     var defaultArrival = today.AddDays(1);
     var defaultDeparture = today.AddDays(2);
-}
-@functions {
-    private static string ImageMimeType(string fileName) => System.IO.Path.GetExtension(fileName).ToLowerInvariant() switch
-    {
-        ".png" => "image/png", ".webp" => "image/webp", ".bmp" => "image/bmp", _ => "image/jpeg"
-    };
+    var photos = Model.Images.Where(image => image.ContenuImage.Length > 0 &&
+        !CatalogRoomPhotos.IsDemoPlaceholder(image.NomFichier)).ToList();
+    var showIllustrations = photos.Count < 2 || photos.Count != Model.Images.Count;
+    var category = CatalogRoomPhotos.IllustrationCategory(Model.Nom);
 }
 <a asp-action="Index" class="back-link">← Retour aux chambres</a>
 <section class="page-heading">
@@ -18,21 +17,25 @@
     <p>@Model.Description</p>
 </section>
 <div class="detail-layout">
-    <section>
-        @if (Model.Images.Count > 0)
-        {
-            <div class="room-gallery">
-                @foreach (var image in Model.Images)
+    <section aria-label="Photos de @Model.Nom">
+        <div class="room-gallery">
+            @foreach (var image in photos)
+            {
+                <img src="data:@CatalogRoomPhotos.MimeType(image.NomFichier);base64,@Convert.ToBase64String(image.ContenuImage)"
+                     alt="Vue de @Model.Nom" loading="lazy" />
+            }
+            @if (showIllustrations)
+            {
+                @for (var photo = 1; photo <= 2; photo++)
                 {
-                    <img src="data:@ImageMimeType(image.NomFichier);base64,@Convert.ToBase64String(image.ContenuImage)"
-                         alt="@Model.Nom — @image.NomFichier" loading="lazy" />
+                    <figure class="room-gallery-illustration">
+                        <img src="@Url.Content($"~/media/catalog/{category}-{photo}.webp")"
+                             alt="Vue illustrative @photo pour @Model.Nom" loading="lazy" />
+                        <figcaption>Photo d’illustration</figcaption>
+                    </figure>
                 }
-            </div>
-        }
-        else
-        {
-            <div class="room-image room-placeholder detail-placeholder">@Model.Nom</div>
-        }
+            }
+        </div>
     </section>
     <aside class="detail-card">
         <p class="muted">Capacité maximale</p>

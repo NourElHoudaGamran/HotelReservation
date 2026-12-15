@@ -2,9 +2,21 @@
     ViewData["Title"] = "Accueil";
 }
 
-<section class="hero">
-    <h1>Votre prochain séjour commence ici</h1>
-    <p class="subtitle">Découvrez nos chambres, leurs photos et leurs tarifs en MAD.</p>
-    <p class="muted">Choisissez vos dates pour consulter les disponibilités et préparer votre réservation.</p>
-    <a class="button-link" asp-controller="Catalog" asp-action="Index">Découvrir les chambres</a>
+<section class="home-welcome" aria-labelledby="home-title">
+    <div class="home-cinema">
+        <video class="home-film" autoplay muted loop playsinline controls
+               poster="@Url.Content("~/media/catalog/confort-1.webp")"
+               aria-label="Présentation de 4AURAS en photos d’illustration">
+            <source src="@Url.Content("~/media/catalog/presentation-4auras.mp4")" type="video/mp4" />
+            Votre navigateur ne peut pas lire cette vidéo.
+        </video>
+        <div class="home-cinema-title">
+            <h1 id="home-title">4AURAS</h1>
+            <p>L’élégance d’un séjour</p>
+        </div>
+    </div>
+    <div class="home-welcome-action">
+        <p>De la chambre à la suite, choisissez votre espace et découvrez les disponibilités pour vos dates.</p>
+        <a class="button-link" asp-controller="Catalog" asp-action="Index">Découvrir les chambres <span aria-hidden="true">→</span></a>
+    </div>
 </section>

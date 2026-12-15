@@ -99,7 +99,7 @@ public sealed class ReservationDocumentService(HotelDbContext db, ILogger<Reserv
                 column.Item().Text($"Prix total : {MoroccanMoney.Format(data.PrixTotal)}").Bold();
                 column.Item().Text($"État : {data.Statut}");
                 column.Item().PaddingTop(16).AlignCenter().Width(150).Image(qrImage);
-                column.Item().AlignCenter().Text("Présentez ce code à votre arrivée.").FontSize(9).FontColor(Colors.Grey.Darken1);
+                column.Item().AlignCenter().Text("Ce QR contient votre référence de réservation. Présentez-la à la réception.").FontSize(9).FontColor(Colors.Grey.Darken1);
             });
             page.Footer().AlignCenter().Text("Document généré par 4AURAS").FontSize(9).FontColor(Colors.Grey.Darken1);
         })).GeneratePdf();
